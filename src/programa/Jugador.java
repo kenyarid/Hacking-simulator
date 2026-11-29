@@ -8,34 +8,24 @@ public class Jugador {
 	private int nivel;
 	private int experiencia;
 	private int puntos;
-	private int intentos;
+	private int vida;
 
 	public Jugador(String nombre) {
 		this.nombre = nombre;
 		this.nivel = 1;
 		this.experiencia = 0;
 		this.puntos = 0;
-		this.intentos = 3;
+		this.vida = 3;
+	}
+	
+	public Jugador() {
+		this.nombre = null;
+		this.nivel = 1;
+		this.experiencia = 0;
+		this.puntos = 0;
+		this.vida = 3;
 	}
 
-	// Pide el nombre por consola y regresa el jugador ya creado
-	public static Jugador crearPerfil(Scanner sc) {
-		System.out.println("=== CREAR PERFIL DE AGENTE ===");
-
-		String nombre = "";
-		while (nombre.isEmpty()) {
-			System.out.print("Escribe tu nombre: ");
-			nombre = sc.nextLine().trim();
-		}
-
-		Jugador j = new Jugador(nombre);
-		System.out.println("Bienvenido, agente " + nombre + ". Tu mision comienza ahora.");
-		return j;
-	}
-
-	public void sumarPuntos(int p) {
-		puntos += p;
-	}
 
 	// Cada 100 de experiencia se sube de nivel
 	public void ganarExperiencia(int xp) {
@@ -48,8 +38,8 @@ public class Jugador {
 	}
 
 	public void perderIntento() {
-		if (intentos > 0) {
-			intentos--;
+		if (vida > 0) {
+			vida--;
 		}
 	}
 
@@ -59,7 +49,7 @@ public class Jugador {
 		System.out.println("Nivel: " + nivel);
 		System.out.println("Experiencia: " + experiencia + "/100");
 		System.out.println("Puntos: " + puntos);
-		System.out.println("Intentos: " + intentos);
+		System.out.println("Intentos: " + vida);
 		System.out.println("--------------------------");
 	}
 
@@ -67,5 +57,32 @@ public class Jugador {
 	public int getNivel() { return nivel; }
 	public int getExperiencia() { return experiencia; }
 	public int getPuntos() { return puntos; }
-	public int getIntentos() { return intentos; }
+	public int getIntentos() { return vida; }
+
+	//setters: 
+	public int getVida() {
+		return vida;
+	}
+
+	public void setVida(int vida) {
+		this.vida = vida;
+	}
+
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+	public void setNivel(int nivel) {
+		this.nivel = nivel;
+	}
+
+	public void setExperiencia(int experiencia) {
+		this.experiencia = experiencia;
+	}
+
+	public void setPuntos(int puntos) {
+		this.puntos = puntos;
+	}
+	
+	
 }

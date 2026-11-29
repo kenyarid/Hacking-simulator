@@ -10,7 +10,7 @@ public class Main {
 		
 		//Introducción al juego: 
 		System.out.println("Ingrese su nombre, agente: ");
-		agente.setNombre(in.nextLine());
+		agente.setNombre(in.nextLine().trim());
 		do {
 			while(true) {
 				System.out.println("Bienvenido, agente "+agente.getNombre()+".");

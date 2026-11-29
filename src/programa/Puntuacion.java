@@ -10,6 +10,8 @@ public class Puntuacion {
 	public Puntuacion() {
 	}
 	
+	/*metodo que define la pregunta que se está respondiendo -> a decidir si lo definirá la clase preguntas o esta*/
+	
 	/*método que recibe si la respuesta fue correcta o no (bool), y 
 	 * asigna el asigna la puntuación*/
 	

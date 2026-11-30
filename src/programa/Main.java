@@ -5,29 +5,103 @@ import java.util.Scanner;
 public class Main {
 
 	public static void main(String[] args) {
+		
 		Scanner in = new Scanner(System.in);
 		Jugador agente = new Jugador();
 		
 		//Introducción al juego: 
 		System.out.println("Ingrese su nombre, agente: ");
 		agente.setNombre(in.nextLine().trim());
+		
+		
+		// misiones 
+		
+		
+		
 		do {
-			while(true) {
+			
+			// crear misiones 
+			
+			Mision [] misiones = Mision.crearMisiones();
+			Puntuacion puntuacion = new Puntuacion();
+			agente.setPuntos(0);// acda que comience una partida comienza en 0
+			
+			boolean partidaPerdida = false;			
+			
+			
 				System.out.println("Bienvenido, agente "+agente.getNombre()+".");
 				
 				//lore...
 				
-				System.out.println("[MISIÓN 1: ENCONTRAR A LOS DRONES DE DESAMBLAJE]");
-				//3 preguntas, 3 intentos c/u
+			// recorrer misionesss-----
 				
-				System.out.println("[MISIÓN 2: INFILTRARSE EN SU SISTEMA]");
-				//3 preguntas, 2 intentos c/u
+				for(int y = 0; y < misiones.length; y++)
+				{
+					Mision mision = misiones[y];
+					
+					System.out.println("\n[ MISION " + mision.getNum() + " : " + mision.getNombreMision() + " ]");
+					System.out.println("\n Dificultad: " + mision.getDificultad());
+					//System.out.println("\n Intentos: " + mision.getIntentos());
+					
+					 int intentosRestantes = mision.getIntentos();
+					// recorrer preguntas---
+					for(int u = 0; u < mision.getPreguntas().length; u++)
+					{
+					   
+					    boolean correcta = false;
+					    
+					    // para saber si la respuesta que de esta correcta
+					    while(intentosRestantes > 0 && !correcta) // si tiene intentos y si la respuesta es correcta
+					    {
+					    	 System.out.println("\nIntentos restantes: " + intentosRestantes);
+					    	 System.out.println("Pregunta " + (u + 1) + ": " + mision.getPreguntas()[u]);
+					    	  
+					    	 System.out.print("Ingrese su respuesta: ");
+					         String respuesta = in.nextLine().trim();
+					         
+					         correcta = mision.getRespuestas()[u].equalsIgnoreCase(respuesta);
+					         
+					         // sumar o restar puntos
+					         String puntosObtenidos = puntuacion.anadirPuntos(correcta, mision.getNum());
+					         
+					         // actualizar los puntos
+					         agente.setPuntos(puntuacion.getPuntaje());
+					         
+					         if(correcta)
+					         {
+					        	 System.out.println("Respuesta correcta!!");
+					        	 
+					        	 // sumar puntso
+					         }
+					         else
+					         {
+					        	 intentosRestantes--;
+
+					             System.out.println("Respuesta incorrecta");
+
+					            //descontar puntos
+					         }
+					         
+					         System.out.println("Puntos obtenidos: " + puntosObtenidos);
+					         System.out.println("Puntuacion total: " + agente.getPuntos());
+					    }
+					}
+					
+					
+				}
 				
-				System.out.println("[MISIÓN 3: LOBOTOMÍA DIGITAL]");
-				//3 preguntas, 1 intento c/u
-				break;
-			}
+//				System.out.println("[MISIÓN 1: ENCONTRAR A LOS DRONES DE DESAMBLAJE]");
+//				//3 preguntas, 3 intentos c/u
+//				
+//				System.out.println("[MISIÓN 2: INFILTRARSE EN SU SISTEMA]");
+//				//3 preguntas, 2 intentos c/u
+//				
+//				System.out.println("[MISIÓN 3: LOBOTOMÍA DIGITAL]");
+//				//3 preguntas, 1 intento c/u
+//				break;
 			
+			
+					
 			//ganar();//si el jugador llega hasta acá es porque no perdió antes.
 			
 			System.out.println("¿Desea intentar nuevamente?"
@@ -72,5 +146,7 @@ public class Main {
 			}*/
 		}
 	}
+	
+	
 
 }

@@ -8,10 +8,13 @@ public class Main {
 		Scanner in = new Scanner(System.in);
 		Jugador agente = new Jugador();
 		
-		//Introducción al juego: 
-		System.out.println("Ingrese su nombre, agente: ");
-		agente.setNombre(in.nextLine().trim());
+		boolean juegoTerminado = false;
 		do {
+			//Introducción al juego: 
+			System.out.println("Ingrese su nombre, agente: ");
+			agente.setNombre(in.nextLine().trim());
+			//llamar a función que crea nodos y se encarga de la lista
+			
 			while(true) {
 				escribir("Bienvenido, agente "+agente.getNombre()+".");
 				
@@ -42,9 +45,11 @@ public class Main {
 			in.nextLine();
 			
 			if(continuar == 2) {
-				return;
+				juegoTerminado = true;
 			}
-		}while(true);
+			
+		}while(!juegoTerminado);
+		System.out.println();
 		
 	}
 	
@@ -86,9 +91,9 @@ public class Main {
 	public static boolean gameover(Jugador agente){
 		if(agente.getVida() == 0) {
 			imprimirGameover();
-			return fin = true;
+			return true;
 		}
-		return fin = false;
+		return false;
 	}
 
 }

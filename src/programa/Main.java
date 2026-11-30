@@ -8,6 +8,7 @@ public class Main {
 
         Scanner in = new Scanner(System.in);
         Validaciones val = new Validaciones();
+        ColaJugadores cola = new ColaJugadores();
 
         boolean juegoTerminado = false;
         
@@ -31,19 +32,21 @@ public class Main {
         				break;
         			case 2:
         				System.out.println("Ingrese su nombre de usuario, agente: ");
-        				
-        				//[nombreFuncion]()
-        				/*if(nombreFuncion() == null) {
+        				String nombre = in.nextLine();
+        				agente.setNombre(nombre);
+        				NodoCola jugadorExistente = cola.buscar(nombre);
+        				if( jugadorExistente == null) {
         					System.out.println("Jugador no encontrado; creando nuevo usuario...");
         				}
         				else {
-        					agente = nombreFuncion()
+        					agente = jugadorExistente.getUsuario();
         					break;
-        				}*/
+        				}
         				
         			case 3:
         				System.out.println("Ingrese su nombre, agente: ");
         	            agente.setNombre(in.nextLine().trim());
+        	            cola.enqueue(agente);
         				break; 
         		}
 

@@ -13,9 +13,13 @@ public class Main {
 		agente.setNombre(in.nextLine().trim());
 		do {
 			while(true) {
-				System.out.println("Bienvenido, agente "+agente.getNombre()+".");
+				escribir("Bienvenido, agente "+agente.getNombre()+".");
 				
 				//lore...
+				
+				escribir("Ha sido reclutado para la Operación Código Amarillo; su misión: "
+						+ "Infiltrarse en el sistema operativo de los drones de desamblaje "
+						+ "antes de que el virus los consuma...");
 				
 				System.out.println("[MISIÓN 1: ENCONTRAR A LOS DRONES DE DESAMBLAJE]");
 				//3 preguntas, 3 intentos c/u
@@ -30,8 +34,9 @@ public class Main {
 			
 			//ganar();//si el jugador llega hasta acá es porque no perdió antes.
 			
-			System.out.println("¿Desea intentar nuevamente?"
-							  + "\n1- Sí"
+			System.out.println("¿Desea intentar nuevamente?");
+			//imprimir tabla de puntuación otros jugadores.
+			System.out.println("\n1- Sí"
 							  + "\n2- No");
 			int continuar = in.nextInt();
 			in.nextLine();
@@ -39,13 +44,12 @@ public class Main {
 			if(continuar == 2) {
 				return;
 			}
-			
 		}while(true);
 		
 	}
 	
 	//Si decidimos hacerlo competitivo; añadir clase para comparar quién tiene mayor puntaje.
-	public static void ganar() {
+	public static void imprimirGanar() {
 		int cont = 0;
 		while(cont < 1000) {
 			//Si los colores no se muestran, checken en window > preferences > run/debug > console > ANSI SUPPORT y activen enable ANSI support
@@ -55,22 +59,36 @@ public class Main {
 		System.out.println("\u001B[37m");
 	}
 	
-	//Clase gameover()
-	public static void perder() {
-		
+	/*Imprime CALLBACK PING indicando que el solver agarró poder sobre los drones que teníamos que hackear*/
+	public static void imprimirGameover() {
+		escribir("\u001B[33m://CALLBACK PING");
+		escribir("\u001B[33m://CALLBACK PING");
+		escribir("\u001B[33m://C̸̥͐ALL̶̰̀̋BAC̸͓̗̎K̵̮̂͜ ̸̡̭̔̓PIN̴̢͐́G");
+		System.out.println("\u001B[37m");
 	}
 	
+	/*Función de máquina de escribir, jeje*/
 	public static void escribir(String cadena) {
 		for (int i = 0; i < cadena.length(); i++) {
 			System.out.print(cadena.charAt(i));
 			System.out.flush();
-			/*try {
-				Thread.sleep(30ms);
+			try {
+				Thread.sleep(50);
 			}
-			catch{
-				
-			}*/
+			catch(Exception e){
+				Thread.currentThread().interrupt();
+			}
 		}
+		System.out.println("");
+	}
+	
+	//método que checa si el usuario perdió o no:
+	public static boolean gameover(Jugador agente){
+		if(agente.getVida() == 0) {
+			imprimirGameover();
+			return fin = true;
+		}
+		return fin = false;
 	}
 
 }

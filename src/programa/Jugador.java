@@ -7,14 +7,14 @@ public class Jugador {
 	private String nombre;
 	private int nivel;
 	private int experiencia;
-	private int puntos;
+	private Puntuacion puntos = new Puntuacion();
 	private int vida;
 
 	public Jugador(String nombre) {
 		this.nombre = nombre;
 		this.nivel = 1;
 		this.experiencia = 0;
-		this.puntos = 0;
+		this.puntos = null;
 		this.vida = 3;
 	}
 	
@@ -22,7 +22,7 @@ public class Jugador {
 		this.nombre = null;
 		this.nivel = 1;
 		this.experiencia = 0;
-		this.puntos = 0;
+		this.puntos = null;
 		this.vida = 3;
 	}
 
@@ -30,8 +30,8 @@ public class Jugador {
 	// Cada 100 de experiencia se sube de nivel
 	public void ganarExperiencia(int xp) {
 		experiencia += xp;
-		while (experiencia >= 100) {
-			experiencia -= 100;
+		while (experiencia >= 50) {
+			experiencia -= 50;
 			nivel++;
 			System.out.println("SUBISTE AL NIVEL " + nivel + "!");
 		}
@@ -56,7 +56,7 @@ public class Jugador {
 	public String getNombre() { return nombre; }
 	public int getNivel() { return nivel; }
 	public int getExperiencia() { return experiencia; }
-	public int getPuntos() { return puntos; }
+	public Puntuacion getPuntos() { return puntos; }
 	public int getIntentos() { return vida; }
 
 	//setters: 
@@ -81,7 +81,9 @@ public class Jugador {
 	}
 
 	public void setPuntos(int puntos) {
-		this.puntos = puntos;
+		Puntuacion puntaje = new Puntuacion();
+		puntaje.setPuntaje(puntos);
+		this.puntos = puntaje;
 	}
 	
 	

@@ -4,7 +4,7 @@ public class Puntuacion {
 	//Atributo puntaje iniciará en  0 para cada jugador.
 	private int puntaje = 0;
 	
-	/*Constructur por default; puntuación siempre inicia en 0, por lo que 
+	/*Constructor por default; puntuación siempre inicia en 0, por lo que 
 	 * no será necesario cambiar nada.
 	 * */
 	public Puntuacion() {
@@ -22,6 +22,17 @@ public class Puntuacion {
 		}
 		return "+0";
 	}
+
+	//get y set puntos: 
+	public int getPuntaje() {
+		return puntaje;
+	}
+
+	public void setPuntaje(int puntaje) {
+		this.puntaje = puntaje;
+	}
+	
+	
 	
 	
 }

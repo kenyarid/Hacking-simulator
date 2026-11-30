@@ -44,7 +44,7 @@ public class DesafioMensaje {
 			dificultad = "BAJA";
 			historia = "Estamos dentro de la red de la UABCS (todo es una simulacion educativa).\n"
 					+ "El servidor nos manda datos, pero estan escritos de forma muy simple.";
-			puntosPorPregunta = 10;
+			puntosPorPregunta = 100;
 			intentosPorPregunta = 3;
 			cantidad = 3;
 			pool = new String[] { "SERVIDOR DE LA UABCS ENCONTRADO", "FIREWALL DESACTIVADO",
@@ -57,7 +57,7 @@ public class DesafioMensaje {
 			dificultad = "MEDIA";
 			historia = "Pasamos el primer filtro. Ahora vamos por las credenciales y los datos\n"
 					+ "de las personas de la UABCS. La informacion viene cifrada y con interferencia.";
-			puntosPorPregunta = 25;
+			puntosPorPregunta = 100;
 			intentosPorPregunta = 2;
 			cantidad = 2;
 			pool = new String[] { "CLAVE DEL ADMIN ES LAPAZ2026", "CORREO DEL RECTOR COPIADO",
@@ -70,7 +70,7 @@ public class DesafioMensaje {
 			dificultad = "CRITICA";
 			historia = "Ultima barrera: el servidor central. Los datos estan cifrados DOS veces\n"
 					+ "y llenos de ruido. Si lo logramos, la operacion Codigo Rojo esta completa.";
-			puntosPorPregunta = 60;
+			puntosPorPregunta = 100;
 			intentosPorPregunta = 1;
 			cantidad = 1;
 			pool = new String[] { "EXPEDIENTES COPIADOS EL 1/11/26", "SERVIDOR CENTRAL HACKEADO EL 1/11/26",

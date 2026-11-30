@@ -7,19 +7,48 @@ public class Main {
     public static void main(String[] args) {
 
         Scanner in = new Scanner(System.in);
+        Validaciones val = new Validaciones();
 
         boolean juegoTerminado = false;
-
+        
         do {
+        		System.out.println("Hacking Simulator: Operación Código Amarillo");
+        		System.out.println("1- Ver Clasificación."
+        						  + "\n2- Jugar con un usuario ya extistente."
+        						  + "\n3- Jugar como nuevo usuario."
+        						  + "\n4- Salir.");
+        		int opcion = val.obtenerOpcion(in, 4, 1);
+        		
+        		if(opcion == 4) {
+        			limpiarConsola();
+        			System.out.println("Juego acabado...");
+        			break;
+        		}
+        		Jugador agente = new Jugador();
+        		switch(opcion) {
+        			case 1:
+        				//clasificación
+        				break;
+        			case 2:
+        				System.out.println("Ingrese su nombre de usuario, agente: ");
+        				
+        				//[nombreFuncion]()
+        				/*if(nombreFuncion() == null) {
+        					System.out.println("Jugador no encontrado; creando nuevo usuario...");
+        				}
+        				else {
+        					agente = nombreFuncion()
+        					break;
+        				}*/
+        				
+        			case 3:
+        				System.out.println("Ingrese su nombre, agente: ");
+        	            agente.setNombre(in.nextLine().trim());
+        				break; 
+        		}
 
-            Jugador agente = new Jugador();
-
-            //Introducción al juego:
-
-            System.out.println("Ingrese su nombre, agente: ");
-
-            agente.setNombre(in.nextLine().trim());
-
+            limpiarConsola(); //---------------------------------------------------------------------------
+            
             // crear misiones
 
             Mision[] misiones = Mision.crearMisiones();
@@ -32,10 +61,12 @@ public class Main {
 
             //lore...
 
-            escribir("Ha sido reclutado para la Operación Código Rojo; su misión: "
-                    + "Infiltrarse en el sistema operativo de los drones de desamblaje "
+            escribir("Ha sido reclutado para la Operación Código Amarillo; su misión: "
+                    + "\nInfiltrarse en el sistema operativo de los drones de desamblaje "
                     + "antes de que el virus los consuma...");
-
+            
+            limpiarConsola(); //---------------------------------------------------------------------------
+            
             boolean partidaPerdida = false;
 
             // recorrer misionesss-----
@@ -60,7 +91,7 @@ public class Main {
                 {
                     boolean correcta = false;
 
-                    // para saber si la respuesta que de esta correcta
+                    // para saber si la respuesta que de esta correcta mientras que el jugador aún tenga intentos disponibles
 
                     while(intentosRestantes > 0 && !correcta)
                     {
@@ -77,12 +108,10 @@ public class Main {
 
                         String respuesta = in.nextLine().trim();
 
-                        // Comparar sin importar espacios ni mayusculas
+                        // Compara la respuesta del usuario con la esperada sin importar espacios ni mayusculas
 
                         correcta = mision.getRespuestas()[u].replace(" ", "")
                                 .equalsIgnoreCase(respuesta.replace(" ", ""));
-
-                        // sumar o restar puntos
 
                      // sumar o restar puntos
 
@@ -91,7 +120,7 @@ public class Main {
                         // actualizar los puntos
 
                         agente.setPuntos(puntuacion.getPuntaje());
-
+                        limpiarConsola(); //---------------------------------------------------------------------------
                         if(correcta)
                         {
                             System.out.println("Respuesta correcta!!");
@@ -99,7 +128,7 @@ public class Main {
                             System.out.println("Mensaje descifrado: "
                                     + mision.getRespuestas()[u]);
 
-                            // sumar puntso
+                            // suma puntos
                         }
                         else
                         {
@@ -107,7 +136,7 @@ public class Main {
 
                             System.out.println("Respuesta incorrecta");
 
-                            //descontar puntos
+                            //descuenta puntos
                         }
 
                         System.out.println("Puntos obtenidos: "
@@ -115,8 +144,9 @@ public class Main {
 
                         System.out.println("Puntuacion total: "
                                 + agente.getPuntos());
-
-                    }
+                        
+                        
+                    } 
 
                     // Si pierde todos los intentos de la mision
 
@@ -155,8 +185,8 @@ public class Main {
             {
                 imprimirGanar();
 
-                escribir("Operación Código Rojo completada. "
-                        + "Bien hecho, agente.");
+                escribir("Operación Código Amarillo completada. "
+                        + "\nBien hecho, agente, "+agente.getNombre());
             }
 
             agente.mostrarPerfil();
@@ -216,7 +246,7 @@ public class Main {
 
         escribir("\u001B[33m://C̸̥͐ALL̶̰̀̋BAC̸͓̗̎K̵̮̂͜ ̸̡̭̔̓PIN̴̢͐́G");
 
-        System.out.println("\n[FATAL ERROR]");
+        System.out.println("	\u001B[31m[FATAL ERROR]");
 
         System.out.println("El agente ha muerto.");
 
@@ -250,7 +280,16 @@ public class Main {
         System.out.println("");
 
     }
-
+    /*Hace un salto y oculta los mensajes previos*/
+    public static void limpiarConsola() {
+    		try {
+    			Thread.sleep(50);
+    			System.out.print("\033[H\033[2J"); //<-  solo funciona en la consola del dispositivo.
+    		}
+    		catch(InterruptedException e){
+    			return;
+    		}
+    }
 
     //método que checa si el usuario perdió o no
 

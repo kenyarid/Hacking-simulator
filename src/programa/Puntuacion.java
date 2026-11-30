@@ -49,9 +49,4 @@ public class Puntuacion {
 	    return puntaje;
 	}
 	
-	/*if(correcta) { //se podría cambiar a que el tiempo de respuesta disminuyera los puntos
-			puntaje += 20;
-			return "+20";
-		}
-		return "+0";*/
 }

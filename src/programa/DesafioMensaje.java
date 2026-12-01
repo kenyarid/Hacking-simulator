@@ -27,11 +27,18 @@ public class DesafioMensaje {
 			mensajes = new String[] { "CONTRASENA DEL ADMIN ROBADA", "ACCESO REMOTO ESTABLECIDO",
 					"CREDENCIALES COPIADAS", "CLAVE DE CIFRADO OBTENIDA", "USUARIO ADMIN VULNERADO",
 					"SSH ABIERTO EN PUERTO 22" };
-		} else {
+		} else if(nivel == 3){
 			desplazamiento = 2;
 			originales = new String[1];
 			mensajes = new String[] { "VIRUS ELIMINADO DEL NUCLEO DEL DRON",
 					"BACKDOOR CERRADA Y SISTEMA RESTAURADO", "MALWARE AISLADO EN CUARENTENA" };
+		}
+		else {//Nivel secreto
+				//Hay que cambiar que actualmente se reinician los puntos en un archivo.
+			desplazamiento = 2;
+			originales = new String[1];
+			mensajes = new String[] { "USUARIO DARKXWOLF17"}; //Solo le puse un mensaje por el lore, xd
+			
 		}
 
 		// Elegimos un punto de inicio al azar y tomamos los mensajes seguidos.

@@ -29,6 +29,10 @@ public class Main {
         		Jugador agente = null;
         		switch(opcion) {
         			case 1:
+        				if(cola.isEmpty()) {
+        					System.out.println("Aún no hay jugadores registrados...");
+        					break;
+        				}
         				cola.mostrarClasificacion();
         				continue;
         			case 2:
@@ -71,6 +75,10 @@ public class Main {
         				break; 
 
         			case 4:
+        				if(cola.isEmpty()) {
+        					System.out.println("Aún no hay jugadores registrados...");
+        					break;
+        				}
         				System.out.println("Nombre del jugador: ");
         				String nombreConsulta = in.nextLine().trim();
         				NodoCola nodoConsulta = cola.buscar(nombreConsulta);

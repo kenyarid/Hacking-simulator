@@ -195,6 +195,8 @@ public class Main {
                 {
                     mision.setMisionCompletada(true);
 
+                    // CAMBIO 1: se quitó agente.registrarMision(...), ya no está en Jugador
+
                     System.out.println("\nMISION COMPLETADA!!");
                 }
             }
@@ -211,7 +213,7 @@ public class Main {
 
             agente.mostrarPerfil();
 
-            agente.mostrarMisionesCompletadas();
+            mostrarMisionesCompletadas(misiones); // CAMBIO 2: antes era agente.mostrarMisionesCompletadas();
 
             //imprimir tabla de puntuación otros jugadores.
 
@@ -309,6 +311,30 @@ public class Main {
     		catch(InterruptedException e){
     			return;
     		}
+    }
+
+    // CAMBIO 3: método nuevo, muestra las misiones completadas leyendo la clase Mision
+    public static void mostrarMisionesCompletadas(Mision[] misiones)
+    {
+        System.out.println("---- MISIONES COMPLETADAS ----");
+
+        boolean hayAlguna = false;
+
+        for(int i = 0; i < misiones.length; i++)
+        {
+            if(misiones[i].isMisionCompletada())
+            {
+                System.out.println("- " + misiones[i].getNombreMision());
+                hayAlguna = true;
+            }
+        }
+
+        if(!hayAlguna)
+        {
+            System.out.println("Aun no has completado ninguna mision.");
+        }
+
+        System.out.println("------------------------------");
     }
 
     //método que checa si el usuario perdió o no

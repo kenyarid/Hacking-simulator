@@ -3,7 +3,6 @@ import java.util.ArrayList;
 
 public class Jugador {
 
-	private static final int VIDAS_INICIALES = 3;
 
 	private String nombre;
 	private int puntos;
@@ -13,25 +12,13 @@ public class Jugador {
 	public Jugador(String nombre) {
 		this.nombre = nombre;
 		this.puntos = 0;
-		this.vida = VIDAS_INICIALES;
+		this.vida = 3;
 	}
 
 	public Jugador() {
 		this(null);
 	}
 
-	// ---------- Progreso ----------
-
-	public void sumarPuntos(int p) {
-		puntos += p;
-	}
-
-	public void perderVida() {
-		if (vida > 0) {
-			vida--;
-		}
-	}
-	
 	// ---------- Misiones completadas ----------
 
 	public void registrarMision(String titulo) {

@@ -113,8 +113,18 @@ public class DesafioMensaje {
 	}
 
 	private String pistaCesar() {
-		return "Cada letra se movio " + desplazamiento
-				+ " lugar(es) adelante en el abecedario. Regresa cada letra esos mismos lugares. Los numeros no cambian.";
+		String abecedario = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+		String ves = "Ves: ";
+		String es = "Es:  ";
+
+		for (int i = 0; i < 26; i++) {
+			ves += abecedario.charAt((i + desplazamiento) % 26) + " ";
+			es += abecedario.charAt(i) + " ";
+		}
+
+		return "Cada letra se movio " + desplazamiento + " lugar(es) adelante en el abecedario.\n"
+				+ "Usa la tabla: busca la letra que ves y cambiala por la de abajo.\n"
+				+ ves + "\n" + es;
 	}
 
 	// Getters: Mision los usa para leer los datos

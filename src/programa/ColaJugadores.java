@@ -46,6 +46,7 @@ public class ColaJugadores {
 		if(frente == null) {
 			ultimo = jugador;
 			frente = ultimo;
+			return;
 		}
 		ultimo.setApuntador(jugador); //cambia apuntador del antiguo rear al nuevo nodo persona
 		ultimo = jugador; //asigna nuevo rear
@@ -80,12 +81,12 @@ public class ColaJugadores {
 			return null;
 		}
 		NodoCola auxFront = frente;
-		do {
+		while(auxFront != null) {
 			if(auxFront.getUsuario().getNombre().equals(nombre.trim())) {
 				return auxFront;
 			}
-			auxFront.getApuntador();
-		}while(auxFront != null);
+			auxFront = auxFront.getApuntador();
+		};
 		return null;
 	}
 	

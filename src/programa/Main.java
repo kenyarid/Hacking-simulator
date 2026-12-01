@@ -15,12 +15,13 @@ public class Main {
         do {
         		System.out.println("Hacking Simulator: Operación Código Amarillo");
         		System.out.println("1- Ver Clasificación."
-        						  + "\n2- Jugar con un usuario ya extistente."
+        						  + "\n2- Jugar con un usuario ya existente."
         						  + "\n3- Jugar como nuevo usuario."
-        						  + "\n4- Salir.");
-        		int opcion = val.obtenerOpcion(in, 4, 1);
+        						  + "\n4- Ver las misiones completadas del jugador."
+        						  + "\n5- Salir.");
+        		int opcion = val.obtenerOpcion(in, 5, 1);
         		
-        		if(opcion == 4) {
+        		if(opcion == 5) {
         			limpiarConsola();
         			System.out.println("Juego acabado...");
         			break;
@@ -29,7 +30,7 @@ public class Main {
         		switch(opcion) {
         			case 1:
         				//clasificación
-        				break;
+        				continue;
         			case 2:
         				System.out.println("Ingrese su nombre de usuario existente, agente: ");
         				String nombre = in.nextLine().trim();
@@ -43,6 +44,7 @@ public class Main {
         					System.out.println("Jugador no encontrado; creando nuevo usuario...");
         					agente = new Jugador(nombre);
         					cola.enqueue(agente);
+        					break;
         				}
         				
         			case 3:
@@ -67,6 +69,18 @@ public class Main {
         				agente = new Jugador(nuevoNombre);
         	            cola.enqueue(agente);
         				break; 
+
+        			case 4:
+        				System.out.println("Nombre del jugador: ");
+        				String nombreConsulta = in.nextLine().trim();
+        				NodoCola nodoConsulta = cola.buscar(nombreConsulta);
+
+        				if(nodoConsulta != null) {
+        					nodoConsulta.getUsuario().mostrarMisionesCompletadas();
+        				} else {
+        					System.out.println("Jugador no encontrado.");
+        				}
+        				continue;
         		}
 
             limpiarConsola(); //---------------------------------------------------------------------------
@@ -195,7 +209,8 @@ public class Main {
                 {
                     mision.setMisionCompletada(true);
 
-                    // CAMBIO 1: se quitó agente.registrarMision(...), ya no está en Jugador
+                    // Se guarda la mision en el historial del jugador
+                    agente.registrarMision(mision.getNombreMision());
 
                     System.out.println("\nMISION COMPLETADA!!");
                 }
@@ -213,7 +228,7 @@ public class Main {
 
             agente.mostrarPerfil();
 
-            mostrarMisionesCompletadas(misiones); // CAMBIO 2: antes era agente.mostrarMisionesCompletadas();
+            agente.mostrarMisionesCompletadas();
 
             //imprimir tabla de puntuación otros jugadores.
 
@@ -311,30 +326,6 @@ public class Main {
     		catch(InterruptedException e){
     			return;
     		}
-    }
-
-    // CAMBIO 3: método nuevo, muestra las misiones completadas leyendo la clase Mision
-    public static void mostrarMisionesCompletadas(Mision[] misiones)
-    {
-        System.out.println("---- MISIONES COMPLETADAS ----");
-
-        boolean hayAlguna = false;
-
-        for(int i = 0; i < misiones.length; i++)
-        {
-            if(misiones[i].isMisionCompletada())
-            {
-                System.out.println("- " + misiones[i].getNombreMision());
-                hayAlguna = true;
-            }
-        }
-
-        if(!hayAlguna)
-        {
-            System.out.println("Aun no has completado ninguna mision.");
-        }
-
-        System.out.println("------------------------------");
     }
 
     //método que checa si el usuario perdió o no

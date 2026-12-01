@@ -1,4 +1,5 @@
 package programa;
+import java.util.ArrayList;
 
 public class Jugador {
 
@@ -7,6 +8,7 @@ public class Jugador {
 	private String nombre;
 	private int puntos;
 	private int vida;
+	private ArrayList<String> misionesCompletadas = new ArrayList<String>();
 
 	public Jugador(String nombre) {
 		this.nombre = nombre;
@@ -28,6 +30,25 @@ public class Jugador {
 		if (vida > 0) {
 			vida--;
 		}
+	}
+	
+	// ---------- Misiones completadas ----------
+
+	public void registrarMision(String titulo) {
+		if (!misionesCompletadas.contains(titulo)) {
+			misionesCompletadas.add(titulo);
+		}
+	}
+
+	public void mostrarMisionesCompletadas() {
+		System.out.println("---- MISIONES COMPLETADAS ----");
+		if (misionesCompletadas.isEmpty()) {
+			System.out.println("Aun no has completado ninguna mision.");
+		}
+		for (int i = 0; i < misionesCompletadas.size(); i++) {
+			System.out.println((i + 1) + ". " + misionesCompletadas.get(i));
+		}
+		System.out.println("------------------------------");
 	}
 
 	// ---------- Mostrar ----------

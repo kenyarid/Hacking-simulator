@@ -8,6 +8,7 @@ public class Main {
 
         Scanner in = new Scanner(System.in);
         Validaciones val = new Validaciones();
+        ColaJugadores cola = new ColaJugadores();
 
         boolean juegoTerminado = false;
         
@@ -24,26 +25,47 @@ public class Main {
         			System.out.println("Juego acabado...");
         			break;
         		}
-        		Jugador agente = new Jugador();
+        		Jugador agente = null;
         		switch(opcion) {
         			case 1:
         				//clasificación
         				break;
         			case 2:
-        				System.out.println("Ingrese su nombre de usuario, agente: ");
+        				System.out.println("Ingrese su nombre de usuario existente, agente: ");
+        				String nombre = in.nextLine().trim();
+        				NodoCola jugadorExistente = cola.buscar(nombre);
         				
-        				//[nombreFuncion]()
-        				/*if(nombreFuncion() == null) {
-        					System.out.println("Jugador no encontrado; creando nuevo usuario...");
+        				if( jugadorExistente != null) {
+        					agente = jugadorExistente.getUsuario();
+        					break;
         				}
         				else {
-        					agente = nombreFuncion()
-        					break;
-        				}*/
+        					System.out.println("Jugador no encontrado; creando nuevo usuario...");
+        					agente = new Jugador(nombre);
+        					cola.enqueue(agente);
+        				}
         				
         			case 3:
+        				String nuevoNombre;
+        				NodoCola nuevo;
         				System.out.println("Ingrese su nombre, agente: ");
-        	            agente.setNombre(in.nextLine().trim());
+        				do {
+        					nuevoNombre = in.nextLine().trim();
+        					if(nuevoNombre.length() == 0) {
+        						//add message
+        						break;
+        					}
+        					
+        					if(cola.buscar(nuevoNombre) != null) {
+        						System.out.println("Ese nombre de usuario ya está en uso; intente nuevamente... ");
+            					continue; 
+            				}
+        					break;
+        					
+        				}while(true);
+        				
+        				agente = new Jugador(nuevoNombre);
+        	            cola.enqueue(agente);
         				break; 
         		}
 

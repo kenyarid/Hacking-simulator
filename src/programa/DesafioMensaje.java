@@ -4,7 +4,7 @@ public class DesafioMensaje {
 
 	private int nivel;
 	private int desplazamiento; // cuantos lugares se mueve cada letra en el Cesar
-	private String ruido = "VRS"; // letras que el virus mete como interferencia
+	private String ruido = "SLVR"; // letras que el virus/solver mete como interferencia
 
 	private String[] originales; // las respuestas correctas
 	private String[] cifrados;   // lo que ve el jugador

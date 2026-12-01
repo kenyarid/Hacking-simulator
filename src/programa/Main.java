@@ -99,7 +99,9 @@ public class Main {
 
             escribir("Ha sido reclutado para la Operación Código Amarillo; su misión: "
                     + "\nInfiltrarse en el sistema operativo de los drones de desamblaje "
-                    + "antes de que el virus los consuma...");
+                    + "antes de que el virus los consuma.."
+                    + "\nBuena suerte.");
+            
             
             limpiarConsola(); //---------------------------------------------------------------------------
             
@@ -231,38 +233,29 @@ public class Main {
 
             //imprimir tabla de puntuación otros jugadores.
 
-
-            System.out.println("\n¿Desea intentar nuevamente?"
-                    + "\n1- Sí"
-                    + "\n2- No");
-
-            int continuar = in.nextInt();
-
-            in.nextLine();
-
-            if(continuar == 2)
-            {
-                juegoTerminado = true;
-            }
-
         }while(!juegoTerminado);
 
-        in.close();
+        in.close();//<- Nota para mí: checar para qué se debe cerrar el scanner xd
+        
+        System.out.println("¡Gracias por jugar!");
 
     }
-
-
-    //Si decidimos hacerlo competitivo; añadir clase para comparar quién tiene mayor puntaje.
+    
+    
+    //-----------------------------------------------------------------------------------------------------------------
+    //-----------------------------------------------------------------------------------------------------------------
+    
 
     public static void imprimirGanar()
     {
+    		limpiarConsola();
         int cont = 0;
 
-        while(cont < 50)
+        while(cont < 200)
         {
             //Si los colores no se muestran, checken en window > preferences > run/debug > console > ANSI SUPPORT y activen enable ANSI support
 
-            System.out.println("\u001B[32m110001110010101000011");//Aquí faltaría hacer la impresión más dinámica
+            escribirVictoria("\u001B[32m110001110010101000011");//No corran esto en la terminal de eclipsex'd (se ve feo)
 
             cont++;
         }
@@ -276,15 +269,17 @@ public class Main {
 
     public static void imprimirGameover()
     {
+    		limpiarConsola();
         escribir("\u001B[33m://CALLBACK PING");
 
         escribir("\u001B[33m://CALLBACK PING");
 
         escribir("\u001B[33m://C̸̥͐ALL̶̰̀̋BAC̸͓̗̎K̵̮̂͜ ̸̡̭̔̓PIN̴̢͐́G");
 
-        System.out.println("	\u001B[31m[FATAL ERROR]");
+        System.out.println("	\u001B[31m"
+        					 + "\n[FATAL ERROR]");
 
-        System.out.println("El agente ha muerto.");
+        System.out.println("El agente ha muerto...");
 
         System.out.println("\u001B[0m");
 
@@ -316,10 +311,32 @@ public class Main {
         System.out.println("");
 
     }
+    
+    public static void escribirVictoria(String cadena)
+    {
+        for(int i = 0; i < cadena.length(); i++)
+        {
+            System.out.print(cadena.charAt(i));
+
+            System.out.flush();
+
+            try
+            {
+                Thread.sleep(1);
+            }
+            catch(InterruptedException e)
+            {
+                Thread.currentThread().interrupt();
+
+                break;
+            }
+        }
+
+    }
     /*Hace un salto y oculta los mensajes previos*/
     public static void limpiarConsola() {
     		try {
-    			Thread.sleep(50);
+    			Thread.sleep(550);
     			System.out.print("\033[H\033[2J"); //<-  solo funciona en la consola del dispositivo.
     		}
     		catch(InterruptedException e){

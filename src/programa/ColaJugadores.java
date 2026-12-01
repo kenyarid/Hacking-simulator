@@ -103,5 +103,76 @@ public class ColaJugadores {
 		}
 	}
 	
+	// ---- clasificar jugadores--------
+	public int contarJugadores()
+	{
+		int cantidad = 0;
+		NodoCola aux = frente;
+		
+		while(aux != null)
+		{
+			cantidad++;
+		}
+		return cantidad;
+	}
+	
+	public Jugador[] ordenarJugadores()
+	{
+		int cantidad = contarJugadores();
+		
+		Jugador[] jugadores = new Jugador[cantidad];
+		
+		NodoCola aux = frente;
+		
+		// ---guardamos en el arreglo los jugadores--
+		for(int i = 0; i < cantidad; i++) {
+
+	        jugadores[i] = aux.getUsuario();
+
+	        aux = aux.getApuntador();
+	    }
+		
+		// Ordenar de mayor a menor puntuacion
+	    for(int i = 0; i < cantidad - 1; i++) {
+
+	        for(int j = 0; j < cantidad - 1 - i; j++) {
+
+	            if(jugadores[j].getPuntos() <jugadores[j + 1].getPuntos()) 
+	            {
+
+	                Jugador temporal = jugadores[j];
+
+	                jugadores[j] = jugadores[j + 1];
+
+	                jugadores[j + 1] = temporal;
+	            }
+	        }
+	    }
+		return jugadores;
+		
+	}
+	
+	public void mostrarClasificacion() {
+
+	    if(isEmpty())
+	    {
+
+	        System.out.println("No hay jugadores registrados.");
+
+	        return;
+	    }
+
+	    Jugador[] jugadores = ordenarJugadores();
+
+	    System.out.println("--- CLASIFICACION DE JUGADORES ---");
+
+	    for(int i = 0; i < jugadores.length; i++) 
+	    {
+
+	        System.out.println((i + 1) + ". " + jugadores[i].getNombre()+ " - "+ jugadores[i].getPuntos() + " puntos");
+	    }
+
+	    System.out.println("-------------------------------------------");
+	}
 
 }

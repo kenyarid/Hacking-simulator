@@ -29,7 +29,7 @@ public class Main {
         		Jugador agente = null;
         		switch(opcion) {
         			case 1:
-        				//clasificación
+        				cola.mostrarClasificacion();
         				continue;
         			case 2:
         				System.out.println("Ingrese su nombre de usuario existente, agente: ");

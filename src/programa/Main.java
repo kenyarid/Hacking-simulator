@@ -127,18 +127,22 @@ public class Main {
                 {
                     boolean correcta = false;
 
+                    // El mensaje y la pista se muestran UNA sola vez por pregunta
+
+                    System.out.println("\nMensaje " + (u + 1) + ": "
+                            + mision.getPreguntas()[u]);
+
+                    System.out.println("Pista: "
+                            + mision.getPistas()[u]);
+
                     // para saber si la respuesta que de esta correcta mientras que el jugador aún tenga intentos disponibles
 
                     while(intentosRestantes > 0 && !correcta)
                     {
+                        // Solo se repite el mensaje de intentos restantes
+
                         System.out.println("\nIntentos restantes: "
                                 + intentosRestantes);
-
-                        System.out.println("\nMensaje " + (u + 1) + ": "
-                                + mision.getPreguntas()[u]);
-
-                        System.out.println("Pista: "
-                                + mision.getPistas()[u]);
 
                         System.out.print("Descifra el mensaje: ");
 
@@ -156,23 +160,20 @@ public class Main {
                         // actualizar los puntos
 
                         agente.setPuntos(puntuacion.getPuntaje());
-                        limpiarConsola(); //---------------------------------------------------------------------------
+
                         if(correcta)
                         {
+                            limpiarConsola(); //---------------------------------------------------------------------------
+
                             System.out.println("Respuesta correcta!!");
-
-                            System.out.println("Mensaje descifrado: "
-                                    + mision.getRespuestas()[u]);
-
-                            // suma puntos
                         }
                         else
                         {
+                            // Aquí NO se limpia la consola, para que el mensaje siga visible
+
                             intentosRestantes--;
 
                             System.out.println("Respuesta incorrecta");
-
-                            //descuenta puntos
                         }
 
                         System.out.println("Puntos obtenidos: "
@@ -211,8 +212,6 @@ public class Main {
 
                     // Se guarda la mision en el historial del jugador
                     agente.registrarMision(mision.getNombreMision());
-
-                    System.out.println("\nMISION COMPLETADA!!");
                 }
             }
 

@@ -173,8 +173,6 @@ public class Main {
                 {
                     mision.setMisionCompletada(true);
 
-                    agente.registrarMision(mision.getNombreMision());
-
                     System.out.println("\nMISION COMPLETADA!!");
                 }
             }

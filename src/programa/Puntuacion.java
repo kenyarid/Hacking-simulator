@@ -25,7 +25,7 @@ public class Puntuacion {
 				valor = 30;
 				break;
 			case 2:// para la mision 2 50pts
-				valor = 50;
+				valor = 50; 
 				break;
 			case 3: // para la mision tres 70pts
 				valor = 70;

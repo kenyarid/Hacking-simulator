@@ -22,13 +22,25 @@ public class Validaciones {
 		return opcionFinal;
 	}
 	
-	public static int validarInt(String cadena) {
+	public int validarInt(String cadena) {
 		try {
 			int numero = Integer.parseInt(cadena.trim());
 			return numero;
 		} catch (NumberFormatException e) {
 			return -1;
 		}
+	}
+	
+	public String validarString(Scanner in) {
+		String cadena = in.nextLine().trim();
+		do {
+			if(cadena.length() == 0) {
+				System.out.println("No puede ingresar un nombre vacío");
+				continue;
+			}
+			break;
+		}while(true);
+		return cadena;
 	}
 
 }

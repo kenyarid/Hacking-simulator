@@ -37,7 +37,8 @@ public class Main {
         				continue;
         			case 2:
         				System.out.println("Ingrese su nombre de usuario existente, agente: ");
-        				String nombre = in.nextLine().trim();
+        				String nombre = val.validarString(in);
+        				
         				NodoCola jugadorExistente = cola.buscar(nombre);
         				
         				if( jugadorExistente != null) {
@@ -56,11 +57,7 @@ public class Main {
         				NodoCola nuevo;
         				System.out.println("Ingrese su nombre, agente: ");
         				do {
-        					nuevoNombre = in.nextLine().trim();
-        					if(nuevoNombre.length() == 0) {
-        						//add message
-        						break;
-        					}
+        					nuevoNombre = val.validarString(in);
         					
         					if(cola.buscar(nuevoNombre) != null) {
         						System.out.println("Ese nombre de usuario ya está en uso; intente nuevamente... ");
@@ -80,7 +77,7 @@ public class Main {
         					break;
         				}
         				System.out.println("Nombre del jugador: ");
-        				String nombreConsulta = in.nextLine().trim();
+        				String nombreConsulta = val.validarString(in);
         				NodoCola nodoConsulta = cola.buscar(nombreConsulta);
 
         				if(nodoConsulta != null) {

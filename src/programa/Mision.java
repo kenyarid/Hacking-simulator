@@ -102,76 +102,39 @@ public class Mision {
 
 	//------------------- MISIONES PREDETERMINADAS----------------------------------
 
-	// 3 preguntas - tres inentos por pregunta
-	// serán 30 por pregunta y si se equivoca será menos 10 pts
-
-	// MISION 1
+	// Los mensajes, cifrados y pistas los genera la clase DesafioMensaje.
+	// Cada vez que se llama a crearMisiones() salen mensajes distintos.
+	// Los intentos son POR MISION (3, 2 y 1).
+	// Los puntos los maneja la clase Puntuacion (30, 50 y 70 por pregunta, -10 si falla).
 
 	public static Mision[] crearMisiones()
 	{
+		DesafioMensaje desafio1 = new DesafioMensaje(1);
+		DesafioMensaje desafio2 = new DesafioMensaje(2);
+		DesafioMensaje desafio3 = new DesafioMensaje(3);
 
 		// ------------- MISION 1-------------
 
 		Mision mision1 = new Mision(1, "ENCONTRAR A LOS DRONES DE DESAMBLAJE", "Fácil", 3,
-
-				new String[] {
-						DesafioMensaje.invertir("SERVIDOR DE LA UABCS ENCONTRADO"),
-						DesafioMensaje.invertir("FIREWALL DESACTIVADO"),
-						DesafioMensaje.cifrarCesar("USUARIO ADMIN DETECTADO", 1)
-				},
-
-				new String[] {
-						"SERVIDOR DE LA UABCS ENCONTRADO",
-						"FIREWALL DESACTIVADO",
-						"USUARIO ADMIN DETECTADO"
-				},
-
-				new String[] {
-						"El mensaje esta al reves. Leelo de atras hacia adelante.",
-						"El mensaje esta al reves. Leelo de atras hacia adelante.",
-						"Cada letra se movio un lugar adelante en el abecedario."
-				});
+				desafio1.getCifrados(),
+				desafio1.getOriginales(),
+				desafio1.getPistas());
 
 
 		// ------------- MISION 2-------------
 
 		Mision mision2 = new Mision(2, "INFILTRARSE EN SU SISTEMA", "Medio", 2,
-
-				new String[] {
-						DesafioMensaje.cifrarCesar("CLAVE DEL ADMIN ES LAPAZ2026", 2),
-						DesafioMensaje.meterRuido("LISTA DE ALUMNOS DESCARGADA")
-				},
-
-				new String[] {
-						"CLAVE DEL ADMIN ES LAPAZ2026",
-						"LISTA DE ALUMNOS DESCARGADA"
-				},
-
-				new String[] {
-						"Cada letra se movio dos lugares adelante. Los numeros no cambian.",
-						"Hay interferencia: quita todas las UABCS y lee lo que queda."
-				});
+				desafio2.getCifrados(),
+				desafio2.getOriginales(),
+				desafio2.getPistas());
 
 
 		// ------------- MISION 3-------------
 
 		Mision mision3 = new Mision(3, "LOBOTOMÍA DIGITAL", "Difícil", 1,
-
-				new String[] {
-						DesafioMensaje.meterRuido(
-								DesafioMensaje.cifrarCesar(
-										"OPERACION CODIGO ROJO COMPLETADA EL 1/11/26", 2))
-				},
-
-				new String[] {
-						"OPERACION CODIGO ROJO COMPLETADA EL 1/11/26"
-				},
-
-				new String[] {
-						"Paso 1: quita todas las UABCS.\n"
-						+ "Paso 2: retrocede cada letra dos lugares en el abecedario.\n"
-						+ "Los numeros y diagonales no cambian."
-				});
+				desafio3.getCifrados(),
+				desafio3.getOriginales(),
+				desafio3.getPistas());
 
 
 		return new Mision[] {mision1, mision2, mision3};

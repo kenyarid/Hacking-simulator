@@ -31,7 +31,7 @@ public class Main {
         			case 1:
         				if(cola.isEmpty()) {
         					System.out.println("Aún no hay jugadores registrados...");
-        					break;
+        					continue;
         				}
         				cola.mostrarClasificacion();
         				continue;

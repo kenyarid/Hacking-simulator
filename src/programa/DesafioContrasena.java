@@ -10,17 +10,17 @@ public class DesafioContrasena {
 		String[] mensajes;
 		
 		if(nivel == 1) {
-			respuestas = new String[3];
+			respuestas = new String[] {};
 			mensajes = new String[] {""};
 		}
 		else if(nivel == 2) {
-			respuestas = new String[2];
-			mensajes = new String[] {""};
+			respuestas = new String[] {"CALLBACK", ""};
+			mensajes = new String[] {"NO ABRO LA PUERTA DESDE FUERA; HAGO QUE EL DRON INFECTADO LLAME DE VUELTA A CASA. ¿CÓMO SE LLAMA ESA CONEXIÓN DE REGRESO?", ""};
 			
 		}
 		else if(nivel == 3) {
-			respuestas = new String[1];
-			mensajes = new String[] {""};
+			respuestas = new String[] {"PATCH"};
+			mensajes = new String[] {"TAPO EL HUECO ANTES DE QUE EL INTRUSO LO APROVECHE, O SOBRESCRIBO UN FALLO EN EL CÓDIGO. UNA SOLA PALABRA EN INGLÉS PARA UNA ACTUALIZACIÓN CORRECTIVA."};
 			
 		}
 		else { //<-- Nivel secreto que se desbloquea al ganar el juego

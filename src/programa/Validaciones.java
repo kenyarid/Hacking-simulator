@@ -12,7 +12,7 @@ public class Validaciones {
 		int opcionFinal;
 		do {
 			opcion = in.nextLine();
-			opcionFinal = validarInt(opcion);
+			opcionFinal = validarInt(opcion);//check
 			if(opcionFinal < rangoInf || opcionFinal > rangoSup) {
 				System.out.println("Ingrese un número entero del "+rangoInf+" al "+rangoSup);
 				continue;
@@ -32,8 +32,9 @@ public class Validaciones {
 	}
 	
 	public String validarString(Scanner in) {
-		String cadena = in.nextLine().trim();
+		String cadena;
 		do {
+			cadena = in.nextLine().trim();
 			if(cadena.length() == 0) {
 				System.out.println("No puede ingresar un nombre vacío");
 				continue;

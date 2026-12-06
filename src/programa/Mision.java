@@ -13,6 +13,7 @@ public class Mision {
 	private String[] preguntas;
 	private String[] respuestas;
 	private String[] pistas;
+	private String lore;
 
 
 	// GETTERS & SETTERS ---------------------
@@ -80,13 +81,25 @@ public class Mision {
 	public void setPistas(String[] pistas) {
 		this.pistas = pistas;
 	}
+	
+	public String getLore() {
+		return lore;
+	}
 
+	public void setLore(String lore, int pos) {
+		if(pos > lore.length() || pos < 0) {
+			return;
+		}
+		this.lore = lore;
+	}
+	
 
 	// constructoress----
 
+
 	public Mision(int numMision, String NombreMision, String dificultad,
 			int intentos, String[] preguntas, String[] respuestas,
-			String[] pistas) {
+			String[] pistas, String lore) {
 
 		this.numMision = numMision;
 		this.NombreMision = NombreMision;
@@ -96,6 +109,7 @@ public class Mision {
 		this.respuestas = respuestas;
 		this.pistas = pistas;
 		this.misionCompletada = false;
+		this.lore = lore;
 
 	}
 
@@ -109,24 +123,33 @@ public class Mision {
 
 	public static Mision[] crearMisiones()
 	{
+		String[] arregloLore = {"El sol ha salido... tal vez es eso, o la escarcha que comienza a caer sobre tu cabeza que te levanta. "
+				+ "Tras una noche larga, te encuentras preparado para infiltrarte en las instalaciones de JC Jensen, un edificio abandonado pero patrullado por los soldados zombies que no dudarán"
+				+ "a tomar un bocado de ti. Esperas que la luz los ahuyente, de todos modos, se rumorea que son alergicos al sol... como si los vampiros humanos no fueran suficientemente descabellados...", 
+				"Después de vagar por un par de horas dentro del edificio, encuentras lo que parece ser un computador de los años 90, está intacto, salvo por el polvo que no ha dudado en dejar su marca, claro."
+				+ "Lo abres, pero antes de que puedas infiltrarte en el sistema operativo de la mente colmena, se activa una señal 'SISTEMA DE SEGURIDAD ACTIVADO'.",
+				"...\nHas logrado entrar, pero... ¿a qué costo? \n Escuchas pasos que se acercan lentamente,... Es momento de acabar con ellos- \n¡YA! "};
+		
 		DesafioMensaje desafio1 = new DesafioMensaje(1);
 		DesafioMensaje desafio2 = new DesafioMensaje(2);
 		DesafioMensaje desafio3 = new DesafioMensaje(3);
 
 		// ------------- MISION 1-------------
 
-		Mision mision1 = new Mision(1, "ENCONTRAR A LOS DRONES DE DESAMBLAJE", "Fácil", 3,
+		Mision mision1 = new Mision(1, "ENTRAR A LAS INSTALACIONES DE LA EMPRESA", "Fácil", 3,
 				desafio1.getCifrados(),
 				desafio1.getOriginales(),
-				desafio1.getPistas());
+				desafio1.getPistas(),
+				arregloLore[0]);
 
 
 		// ------------- MISION 2-------------
 
-		Mision mision2 = new Mision(2, "INFILTRARSE EN SU SISTEMA", "Medio", 2,
+		Mision mision2 = new Mision(2, "DESACTIVAR SISTEMA DE SEGURIDAD", "Medio", 2,
 				desafio2.getCifrados(),
 				desafio2.getOriginales(),
-				desafio2.getPistas());
+				desafio2.getPistas(),
+				arregloLore[1]);
 
 
 		// ------------- MISION 3-------------
@@ -134,7 +157,8 @@ public class Mision {
 		Mision mision3 = new Mision(3, "LOBOTOMÍA DIGITAL", "Difícil", 1,
 				desafio3.getCifrados(),
 				desafio3.getOriginales(),
-				desafio3.getPistas());
+				desafio3.getPistas(), 
+				arregloLore[2]);
 
 
 		return new Mision[] {mision1, mision2, mision3};

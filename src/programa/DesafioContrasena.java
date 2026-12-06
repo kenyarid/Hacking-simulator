@@ -5,12 +5,13 @@ public class DesafioContrasena {
 	private String[] respuestas;
 	private String[] pistas;
 	
+	
 	public DesafioContrasena(int nivel) {
 		this.nivel = nivel;
 		String[] mensajes;
 		
 		if(nivel == 1) {
-			respuestas = new String[] {};
+			respuestas = new String[] {""};
 			mensajes = new String[] {""};
 		}
 		else if(nivel == 2) {

@@ -13,6 +13,10 @@ public class Validaciones {
 		do {
 			opcion = in.nextLine();
 			opcionFinal = validarInt(opcion);//check
+			if(opcionFinal == -1) {
+				System.out.println("Favor de ingresar un número entero.");
+				continue;
+			}
 			if(opcionFinal < rangoInf || opcionFinal > rangoSup) {
 				System.out.println("Ingrese un número entero del "+rangoInf+" al "+rangoSup);
 				continue;

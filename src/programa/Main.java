@@ -4,122 +4,136 @@ import java.util.Scanner;
 
 public class Main {
 
-	public static void main(String[] args) {
+    public static void main(String[] args) {
 
-		Scanner in = new Scanner(System.in);
-		Validaciones val = new Validaciones();
-		ColaJugadores cola = new ColaJugadores();
+        Scanner in = new Scanner(System.in);
+        Validaciones val = new Validaciones();
+        ColaJugadores cola = new ColaJugadores();
 
-		boolean juegoTerminado = false;
+        boolean juegoTerminado = false;
+        System.out.println("HACKING SIMULATOR: OPERACIÓN CÓDIGO AMARILLO");
+        do {
+        		System.out.println("-----------------------------------------------");
+        		System.out.println("1- Ver Clasificación."
+        						  + "\n2- Jugar con un usuario ya existente."
+        						  + "\n3- Jugar como nuevo usuario."
+        						  + "\n4- Ver las misiones completadas del jugador."
+        						  + "\n5- Salir.");
+        		int opcion = val.obtenerOpcion(in, 5, 1);
+        		
+        		if(opcion == 5) {
+        			limpiarConsola();
+        			System.out.println("Juego acabado...");
+        			break;
+        		}
+        		Jugador agente = null;
+        		switch(opcion) {
+        			case 1:
+        				System.out.println("-----------------------------------------------");
+        				if(cola.isEmpty()) {
+        					System.out.println("Aún no hay jugadores registrados...");
+        					continue;
+        				}
+        				cola.mostrarClasificacion();
+        				continue;
+        			case 2:
+        				System.out.println("-----------------------------------------------");
+        				System.out.println("Ingrese su nombre de usuario existente, agente: ");
+        				String nombre = val.validarString(in);
+        				
+        				NodoCola jugadorExistente = cola.buscar(nombre);
+        				
+        				if( jugadorExistente != null) {
+        					agente = jugadorExistente.getUsuario();
+        					break;
+        				}
+        				else {
+        					System.out.println("Jugador no encontrado; creando nuevo usuario...");
+        					agente = new Jugador(nombre);
+        					cola.enqueue(agente);
+        					break;
+        				}
+        				
+        			case 3:
+        				System.out.println("-----------------------------------------------");
+        				String nuevoNombre;
+        				NodoCola nuevo;
+        				System.out.println("Ingrese su nombre, agente: ");
+        				do {
+        					nuevoNombre = val.validarString(in);
+        					
+        					if(cola.buscar(nuevoNombre) != null) {
+        						System.out.println("Ese nombre de usuario ya está en uso; intente nuevamente... ");
+            					continue; 
+            				}
+        					break;
+        					
+        				}while(true);
+        				
+        				agente = new Jugador(nuevoNombre);
+        	            cola.enqueue(agente);
+        				break; 
 
-		do {
-			System.out.println("Hacking Simulator: Operación Código Amarillo");
-			System.out.println("1- Ver Clasificación." + "\n2- Jugar con un usuario ya existente."
-					+ "\n3- Jugar como nuevo usuario." + "\n4- Ver las misiones completadas del jugador."
-					+ "\n5- Salir.");
-			int opcion = val.obtenerOpcion(in, 5, 1);
+        			case 4:
+        				System.out.println("-----------------------------------------------");
+        				if(cola.isEmpty()) {
+        					System.out.println("Aún no hay jugadores registrados...");
+        					continue;
+        				}
+        				System.out.println("Nombre del jugador: ");
+        				String nombreConsulta = val.validarString(in);
+        				NodoCola nodoConsulta = cola.buscar(nombreConsulta);
 
-			if (opcion == 5) {
-				limpiarConsola();
-				System.out.println("Juego acabado...");
-				break;
-			}
-			Jugador agente = null;
-			switch (opcion) {
-			case 1:
-				if (cola.isEmpty()) {
-					System.out.println("Aún no hay jugadores registrados...");
-					continue;
-				}
-				cola.mostrarClasificacion();
-				continue;
-			case 2:
-				System.out.println("Ingrese su nombre de usuario existente, agente: ");
-				String nombre = val.validarString(in);
+        				if(nodoConsulta != null) {
+        					nodoConsulta.getUsuario().mostrarMisionesCompletadas();
+        				} else {
+        					System.out.println("Jugador no encontrado.");
+        				}
+        				continue;
+        		}
 
-				NodoCola jugadorExistente = cola.buscar(nombre);
+            limpiarConsola(); //---------------------------------------------------------------------------
+            
+            // crear misiones
 
-				if (jugadorExistente != null) {
-					agente = jugadorExistente.getUsuario();
-					break;
-				} else {
-					System.out.println("Jugador no encontrado; creando nuevo usuario...");
-					agente = new Jugador(nombre);
-					cola.enqueue(agente);
-					break;
-				}
+            Mision[] misiones = Mision.crearMisiones();
 
-			case 3:
-				String nuevoNombre;
-				NodoCola nuevo;
-				System.out.println("Ingrese su nombre, agente: ");
-				do {
-					nuevoNombre = val.validarString(in);
+            Puntuacion puntuacion = new Puntuacion();
 
-					if (cola.buscar(nuevoNombre) != null) {
-						System.out.println("Ese nombre de usuario ya está en uso; intente nuevamente... ");
-						continue;
-					}
-					break;
+            agente.setPuntos(0);// <- modificar para que permita obtener más pon
+            agente.setVida(3);//ppara que se reinicie con sus 3 vidas tmb
+            escribir("Bienvenido, agente " + agente.getNombre() + ".");
 
-				} while (true);
+            //lore...
 
-				agente = new Jugador(nuevoNombre);
-				cola.enqueue(agente);
-				break;
+            escribir("Ha sido reclutado para la Operación Código Amarillo; su misión: "
+                    + "\nInfiltrarse en el sistema operativo de los drones de desamblaje "
+                    + "antes de que el virus los consuma.."
+                    + "\nBuena suerte.");
+            
+            
+            limpiarConsola(); //---------------------------------------------------------------------------
+            
+            boolean partidaPerdida = false;
 
-			case 4:
-				if (cola.isEmpty()) {
-					System.out.println("Aún no hay jugadores registrados...");
-					continue;
-				}
-				System.out.println("Nombre del jugador: ");
-				String nombreConsulta = val.validarString(in);
-				NodoCola nodoConsulta = cola.buscar(nombreConsulta);
+            // recorrer misionesss-----
 
-				if (nodoConsulta != null) {
-					nodoConsulta.getUsuario().mostrarMisionesCompletadas();
-				} else {
-					System.out.println("Jugador no encontrado.");
-				}
-				continue;
-			}
+            for(int y = 0; y < misiones.length && !partidaPerdida; y++)
+            {
+                Mision mision = misiones[y];
 
-			limpiarConsola(); // ---------------------------------------------------------------------------
+                escribir(misiones[y].getLore());
+                
+                System.out.println("\n[ MISION " + mision.getNum()
+                        + " : " + mision.getNombreMision() + " ]");
+                
+                
+                System.out.println("\nDificultad: "
+                        + mision.getDificultad());
 
-			// crear misiones
+                // Los intentos son POR MISION
 
-			Mision[] misiones = Mision.crearMisiones();
-
-			Puntuacion puntuacion = new Puntuacion();
-
-			agente.setPuntos(0);// acda que comience una partida comienza en 0
-			agente.setVida(3); // ppara que se reinicie con sus 3 vidas tmb
-
-			escribir("Bienvenido, agente " + agente.getNombre() + ".");
-
-			// lore...
-
-			escribir("Ha sido reclutado para la Operación Código Amarillo; su misión: "
-					+ "\nInfiltrarse en el sistema operativo de los drones de desamblaje "
-					+ "antes de que el virus los consuma.." + "\nBuena suerte.");
-
-			limpiarConsola(); // ---------------------------------------------------------------------------
-
-			boolean partidaPerdida = false;
-
-			// recorrer misionesss-----
-
-			for (int y = 0; y < misiones.length && !partidaPerdida; y++) {
-				Mision mision = misiones[y];
-
-				System.out.println("\n[ MISION " + mision.getNum() + " : " + mision.getNombreMision() + " ]");
-
-				System.out.println("\nDificultad: " + mision.getDificultad());
-
-				// Los intentos son POR MISION
-
-				int intentosRestantes = mision.getIntentos();
+                int intentosRestantes = mision.getIntentos();
 
 				// recorrer preguntas---
 
@@ -182,8 +196,6 @@ public class Main {
 						System.out.println("\nMISION FALLIDA");
 
 						System.out.println("El mensaje era: " + mision.getRespuestas()[u]);
-
-						// El jugador muere inmediatamente
 
 						agente.setVida(0);
 

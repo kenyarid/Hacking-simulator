@@ -82,7 +82,8 @@ public class ColaJugadores {
 		}
 		NodoCola auxFront = frente;
 		while(auxFront != null) {
-			if(auxFront.getUsuario().getNombre().equals(nombre.trim())) {
+			// checa si existe un jugador y que tenga: nombre y que sea valido y no null yy que el nombre coincida
+			if(auxFront.getUsuario() != null && auxFront.getUsuario().getNombre() != null && nombre != null && auxFront.getUsuario().getNombre().equals(nombre.trim())) {
 				return auxFront;
 			}
 			auxFront = auxFront.getApuntador();
@@ -112,6 +113,7 @@ public class ColaJugadores {
 		while(aux != null)
 		{
 			cantidad++;
+			aux = aux.getApuntador();
 		}
 		return cantidad;
 	}

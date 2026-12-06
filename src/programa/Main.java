@@ -4,363 +4,327 @@ import java.util.Scanner;
 
 public class Main {
 
-    public static void main(String[] args) {
-
-        Scanner in = new Scanner(System.in);
-        Validaciones val = new Validaciones();
-        ColaJugadores cola = new ColaJugadores();
-
-        boolean juegoTerminado = false;
-        
-        do {
-        		System.out.println("Hacking Simulator: Operación Código Amarillo");
-        		System.out.println("1- Ver Clasificación."
-        						  + "\n2- Jugar con un usuario ya existente."
-        						  + "\n3- Jugar como nuevo usuario."
-        						  + "\n4- Ver las misiones completadas del jugador."
-        						  + "\n5- Salir.");
-        		int opcion = val.obtenerOpcion(in, 5, 1);
-        		
-        		if(opcion == 5) {
-        			limpiarConsola();
-        			System.out.println("Juego acabado...");
-        			break;
-        		}
-        		Jugador agente = null;
-        		switch(opcion) {
-        			case 1:
-        				if(cola.isEmpty()) {
-        					System.out.println("Aún no hay jugadores registrados...");
-        					continue;
-        				}
-        				cola.mostrarClasificacion();
-        				continue;
-        			case 2:
-        				System.out.println("Ingrese su nombre de usuario existente, agente: ");
-        				String nombre = val.validarString(in);
-        				
-        				NodoCola jugadorExistente = cola.buscar(nombre);
-        				
-        				if( jugadorExistente != null) {
-        					agente = jugadorExistente.getUsuario();
-        					break;
-        				}
-        				else {
-        					System.out.println("Jugador no encontrado; creando nuevo usuario...");
-        					agente = new Jugador(nombre);
-        					cola.enqueue(agente);
-        					break;
-        				}
-        				
-        			case 3:
-        				String nuevoNombre;
-        				NodoCola nuevo;
-        				System.out.println("Ingrese su nombre, agente: ");
-        				do {
-        					nuevoNombre = val.validarString(in);
-        					
-        					if(cola.buscar(nuevoNombre) != null) {
-        						System.out.println("Ese nombre de usuario ya está en uso; intente nuevamente... ");
-            					continue; 
-            				}
-        					break;
-        					
-        				}while(true);
-        				
-        				agente = new Jugador(nuevoNombre);
-        	            cola.enqueue(agente);
-        				break; 
-
-        			case 4:
-        				if(cola.isEmpty()) {
-        					System.out.println("Aún no hay jugadores registrados...");
-        					break;
-        				}
-        				System.out.println("Nombre del jugador: ");
-        				String nombreConsulta = val.validarString(in);
-        				NodoCola nodoConsulta = cola.buscar(nombreConsulta);
-
-        				if(nodoConsulta != null) {
-        					nodoConsulta.getUsuario().mostrarMisionesCompletadas();
-        				} else {
-        					System.out.println("Jugador no encontrado.");
-        				}
-        				continue;
-        		}
-
-            limpiarConsola(); //---------------------------------------------------------------------------
-            
-            // crear misiones
-
-            Mision[] misiones = Mision.crearMisiones();
-
-            Puntuacion puntuacion = new Puntuacion();
-
-            agente.setPuntos(0);// acda que comience una partida comienza en 0
-
-            escribir("Bienvenido, agente " + agente.getNombre() + ".");
-
-            //lore...
-
-            escribir("Ha sido reclutado para la Operación Código Amarillo; su misión: "
-                    + "\nInfiltrarse en el sistema operativo de los drones de desamblaje "
-                    + "antes de que el virus los consuma.."
-                    + "\nBuena suerte.");
-            
-            
-            limpiarConsola(); //---------------------------------------------------------------------------
-            
-            boolean partidaPerdida = false;
+	public static void main(String[] args) {
+
+		Scanner in = new Scanner(System.in);
+		Validaciones val = new Validaciones();
+		ColaJugadores cola = new ColaJugadores();
+
+		boolean juegoTerminado = false;
+
+		do {
+			System.out.println("Hacking Simulator: Operación Código Amarillo");
+			System.out.println("1- Ver Clasificación." + "\n2- Jugar con un usuario ya existente."
+					+ "\n3- Jugar como nuevo usuario." + "\n4- Ver las misiones completadas del jugador."
+					+ "\n5- Salir.");
+			int opcion = val.obtenerOpcion(in, 5, 1);
+
+			if (opcion == 5) {
+				limpiarConsola();
+				System.out.println("Juego acabado...");
+				break;
+			}
+			Jugador agente = null;
+			switch (opcion) {
+			case 1:
+				if (cola.isEmpty()) {
+					System.out.println("Aún no hay jugadores registrados...");
+					continue;
+				}
+				cola.mostrarClasificacion();
+				continue;
+			case 2:
+				System.out.println("Ingrese su nombre de usuario existente, agente: ");
+				String nombre = val.validarString(in);
 
-            // recorrer misionesss-----
+				NodoCola jugadorExistente = cola.buscar(nombre);
 
-            for(int y = 0; y < misiones.length && !partidaPerdida; y++)
-            {
-                Mision mision = misiones[y];
+				if (jugadorExistente != null) {
+					agente = jugadorExistente.getUsuario();
+					break;
+				} else {
+					System.out.println("Jugador no encontrado; creando nuevo usuario...");
+					agente = new Jugador(nombre);
+					cola.enqueue(agente);
+					break;
+				}
 
-                System.out.println("\n[ MISION " + mision.getNum()
-                        + " : " + mision.getNombreMision() + " ]");
+			case 3:
+				String nuevoNombre;
+				NodoCola nuevo;
+				System.out.println("Ingrese su nombre, agente: ");
+				do {
+					nuevoNombre = val.validarString(in);
 
-                System.out.println("\nDificultad: "
-                        + mision.getDificultad());
+					if (cola.buscar(nuevoNombre) != null) {
+						System.out.println("Ese nombre de usuario ya está en uso; intente nuevamente... ");
+						continue;
+					}
+					break;
 
-                // Los intentos son POR MISION
+				} while (true);
 
-                int intentosRestantes = mision.getIntentos();
+				agente = new Jugador(nuevoNombre);
+				cola.enqueue(agente);
+				break;
 
-                // recorrer preguntas---
+			case 4:
+				if (cola.isEmpty()) {
+					System.out.println("Aún no hay jugadores registrados...");
+					continue;
+				}
+				System.out.println("Nombre del jugador: ");
+				String nombreConsulta = val.validarString(in);
+				NodoCola nodoConsulta = cola.buscar(nombreConsulta);
 
-                for(int u = 0; u < mision.getPreguntas().length; u++)
-                {
-                    boolean correcta = false;
+				if (nodoConsulta != null) {
+					nodoConsulta.getUsuario().mostrarMisionesCompletadas();
+				} else {
+					System.out.println("Jugador no encontrado.");
+				}
+				continue;
+			}
 
-                    // El mensaje y la pista se muestran UNA sola vez por pregunta
+			limpiarConsola(); // ---------------------------------------------------------------------------
 
-                    System.out.println("\nMensaje " + (u + 1) + ": "
-                            + mision.getPreguntas()[u]);
+			// crear misiones
 
-                    System.out.println("Pista: "
-                            + mision.getPistas()[u]);
+			Mision[] misiones = Mision.crearMisiones();
 
-                    // para saber si la respuesta que de esta correcta mientras que el jugador aún tenga intentos disponibles
+			Puntuacion puntuacion = new Puntuacion();
 
-                    while(intentosRestantes > 0 && !correcta)
-                    {
-                        // Solo se repite el mensaje de intentos restantes
+			agente.setPuntos(0);// acda que comience una partida comienza en 0
+			agente.setVida(3); // ppara que se reinicie con sus 3 vidas tmb
 
-                        System.out.println("\nIntentos restantes: "
-                                + intentosRestantes);
+			escribir("Bienvenido, agente " + agente.getNombre() + ".");
 
-                        System.out.print("Descifra el mensaje: ");
+			// lore...
 
-                        String respuesta = in.nextLine().trim();
+			escribir("Ha sido reclutado para la Operación Código Amarillo; su misión: "
+					+ "\nInfiltrarse en el sistema operativo de los drones de desamblaje "
+					+ "antes de que el virus los consuma.." + "\nBuena suerte.");
 
-                        // Compara la respuesta del usuario con la esperada sin importar espacios ni mayusculas
+			limpiarConsola(); // ---------------------------------------------------------------------------
 
-                        correcta = mision.getRespuestas()[u].replace(" ", "")
-                                .equalsIgnoreCase(respuesta.replace(" ", ""));
+			boolean partidaPerdida = false;
 
-                     // sumar o restar puntos
+			// recorrer misionesss-----
 
-                        String puntosObtenidos = puntuacion.anadirPuntos(correcta, mision.getNum());
+			for (int y = 0; y < misiones.length && !partidaPerdida; y++) {
+				Mision mision = misiones[y];
 
-                        // actualizar los puntos
+				System.out.println("\n[ MISION " + mision.getNum() + " : " + mision.getNombreMision() + " ]");
 
-                        agente.setPuntos(puntuacion.getPuntaje());
+				System.out.println("\nDificultad: " + mision.getDificultad());
 
-                        if(correcta)
-                        {
-                            limpiarConsola(); //---------------------------------------------------------------------------
+				// Los intentos son POR MISION
 
-                            System.out.println("Respuesta correcta!!");
-                        }
-                        else
-                        {
-                            // Aquí NO se limpia la consola, para que el mensaje siga visible
+				int intentosRestantes = mision.getIntentos();
 
-                            intentosRestantes--;
+				// recorrer preguntas---
 
-                            System.out.println("Respuesta incorrecta");
-                        }
+				for (int u = 0; u < mision.getPreguntas().length; u++) {
+					boolean correcta = false;
 
-                        System.out.println("Puntos obtenidos: "
-                                + puntosObtenidos);
+					// El mensaje y la pista se muestran UNA sola vez por pregunta
 
-                        System.out.println("Puntuacion total: "
-                                + agente.getPuntos());
-                        
-                        
-                    } 
+					System.out.println("\nMensaje " + (u + 1) + ": " + mision.getPreguntas()[u]);
 
-                    // Si pierde todos los intentos de la mision
+					System.out.println("Pista: " + mision.getPistas()[u]);
 
-                    if(intentosRestantes == 0)
-                    {
-                        System.out.println("\nMISION FALLIDA");
+					// para saber si la respuesta que de esta correcta mientras que el jugador aún
+					// tenga intentos disponibles
 
-                        System.out.println("El mensaje era: "
-                                + mision.getRespuestas()[u]);
+					while (intentosRestantes > 0 && !correcta) {
+						// Solo se repite el mensaje de intentos restantes
 
-                        // El jugador muere inmediatamente
+						System.out.println("\nIntentos restantes: " + intentosRestantes);
 
-                        agente.setVida(0);
+						System.out.print("Descifra el mensaje: ");
 
-                        partidaPerdida = gameover(agente);
+						String respuesta = in.nextLine().trim();
 
-                        break;
-                    }
-                }
+						// Compara la respuesta del usuario con la esperada sin importar espacios ni
+						// mayusculas
 
-                // Registrar la mision si no perdio
+						correcta = mision.getRespuestas()[u].replace(" ", "")
+								.equalsIgnoreCase(respuesta.replace(" ", ""));
 
-                if(!partidaPerdida)
-                {
-                    mision.setMisionCompletada(true);
+						// sumar o restar puntos
 
-                    // Se guarda la mision en el historial del jugador
-                    agente.registrarMision(mision.getNombreMision());
-                }
-            }
+						String puntosObtenidos = puntuacion.anadirPuntos(correcta, mision.getNum());
 
-            //si el jugador llega hasta acá es porque no perdió antes.
+						// actualizar los puntos
 
-            if(!partidaPerdida)
-            {
-                imprimirGanar();
+						agente.setPuntos(puntuacion.getPuntaje());
 
-                escribir("Operación Código Amarillo completada. "
-                        + "\nBien hecho, agente, "+agente.getNombre());
-            }
+						if (correcta) {
+							limpiarConsola(); // ---------------------------------------------------------------------------
 
-            agente.mostrarPerfil();
+							System.out.println("Respuesta correcta!!");
+						} else {
+							// Aquí NO se limpia la consola, para que el mensaje siga visible
 
-            agente.mostrarMisionesCompletadas();
+							intentosRestantes--;
 
-            //imprimir tabla de puntuación otros jugadores.
+							System.out.println("Respuesta incorrecta");
+						}
 
-        }while(!juegoTerminado);
+						System.out.println("Puntos obtenidos: " + puntosObtenidos);
 
-        in.close();//<- Nota para mí: checar para qué se debe cerrar el scanner xd
-        
-        System.out.println("¡Gracias por jugar!");
+						System.out.println("Puntuacion total: " + agente.getPuntos());
 
-    }
-    
-    
-    //-----------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------
-    
+					}
 
-    public static void imprimirGanar()
-    {
-    		limpiarConsola();
-        int cont = 0;
+					// Si pierde todos los intentos de la mision
 
-        while(cont < 200)
-        {
-            //Si los colores no se muestran, checken en window > preferences > run/debug > console > ANSI SUPPORT y activen enable ANSI support
+					if (intentosRestantes == 0) {
+						System.out.println("\nMISION FALLIDA");
 
-            escribirVictoria("\u001B[32m110001110010101000011");//No corran esto en la terminal de eclipsex'd (se ve feo)
+						System.out.println("El mensaje era: " + mision.getRespuestas()[u]);
 
-            cont++;
-        }
+						// El jugador muere inmediatamente
 
-        System.out.println("\u001B[0m");
+						agente.setVida(0);
 
-    }
+						partidaPerdida = gameover(agente);
 
+						break;
+					}
+				}
 
-    /*Imprime CALLBACK PING indicando que el solver agarró poder sobre los drones que teníamos que hackear*/
+				// Registrar la mision si no perdio
 
-    public static void imprimirGameover()
-    {
-    		limpiarConsola();
-        escribir("\u001B[33m://CALLBACK PING");
+				if (!partidaPerdida) {
+					mision.setMisionCompletada(true);
 
-        escribir("\u001B[33m://CALLBACK PING");
+					// Se guarda la mision en el historial del jugador
+					agente.registrarMision(mision.getNombreMision());
+				}
+			}
 
-        escribir("\u001B[33m://C̸̥͐ALL̶̰̀̋BAC̸͓̗̎K̵̮̂͜ ̸̡̭̔̓PIN̴̢͐́G");
+			// si el jugador llega hasta acá es porque no perdió antes.
 
-        System.out.println("	\u001B[31m"
-        					 + "\n[FATAL ERROR]");
+			if (!partidaPerdida) {
+				imprimirGanar();
 
-        System.out.println("El agente ha muerto...");
+				escribir("Operación Código Amarillo completada. " + "\nBien hecho, agente, " + agente.getNombre());
+			}
 
-        System.out.println("\u001B[0m");
+			agente.mostrarPerfil();
 
-    }
+			agente.mostrarMisionesCompletadas();
 
+			// imprimir tabla de puntuación otros jugadores.
 
-    /*Función de máquina de escribir, jeje*/
+		} while (!juegoTerminado);
 
-    public static void escribir(String cadena)
-    {
-        for(int i = 0; i < cadena.length(); i++)
-        {
-            System.out.print(cadena.charAt(i));
+		in.close();// <- Nota para mí: checar para qué se debe cerrar el scanner xd
 
-            System.out.flush();
+		System.out.println("¡Gracias por jugar!");
 
-            try
-            {
-                Thread.sleep(50);
-            }
-            catch(InterruptedException e)
-            {
-                Thread.currentThread().interrupt();
+	}
 
-                break;
-            }
-        }
+	// -----------------------------------------------------------------------------------------------------------------
+	// -----------------------------------------------------------------------------------------------------------------
 
-        System.out.println("");
+	public static void imprimirGanar() {
+		limpiarConsola();
+		int cont = 0;
 
-    }
-    
-    public static void escribirVictoria(String cadena)
-    {
-        for(int i = 0; i < cadena.length(); i++)
-        {
-            System.out.print(cadena.charAt(i));
+		while (cont < 200) {
+			// Si los colores no se muestran, checken en window > preferences > run/debug >
+			// console > ANSI SUPPORT y activen enable ANSI support
 
-            System.out.flush();
+			escribirVictoria("\u001B[32m110001110010101000011");// No corran esto en la terminal de eclipsex'd (se ve
+																// feo)
 
-            try
-            {
-                Thread.sleep(1);
-            }
-            catch(InterruptedException e)
-            {
-                Thread.currentThread().interrupt();
+			cont++;
+		}
 
-                break;
-            }
-        }
+		System.out.println("\u001B[0m");
 
-    }
-    /*Hace un salto y oculta los mensajes previos*/
-    public static void limpiarConsola() {
-    		try {
-    			Thread.sleep(550);
-    			System.out.print("\033[H\033[2J"); //<-  solo funciona en la consola del dispositivo.
-    		}
-    		catch(InterruptedException e){
-    			return;
-    		}
-    }
+	}
 
-    //método que checa si el usuario perdió o no
+	/*
+	 * Imprime CALLBACK PING indicando que el solver agarró poder sobre los drones
+	 * que teníamos que hackear
+	 */
 
-    public static boolean gameover(Jugador agente)
-    {
-        if(agente.getVida() <= 0)
-        {
-            imprimirGameover();
+	public static void imprimirGameover() {
+		limpiarConsola();
+		escribir("\u001B[33m://CALLBACK PING");
 
-            return true;
-        }
+		escribir("\u001B[33m://CALLBACK PING");
 
-        return false;
-    }
+		escribir("\u001B[33m://C̸̥͐ALL̶̰̀̋BAC̸͓̗̎K̵̮̂͜ ̸̡̭̔̓PIN̴̢͐́G");
+
+		System.out.println("	\u001B[31m" + "\n[FATAL ERROR]");
+
+		System.out.println("El agente ha muerto...");
+
+		System.out.println("\u001B[0m");
+
+	}
+
+	/* Función de máquina de escribir, jeje */
+
+	public static void escribir(String cadena) {
+		for (int i = 0; i < cadena.length(); i++) {
+			System.out.print(cadena.charAt(i));
+
+			System.out.flush();
+
+			try {
+				Thread.sleep(50);
+			} catch (InterruptedException e) {
+				Thread.currentThread().interrupt();
+
+				break;
+			}
+		}
+
+		System.out.println("");
+
+	}
+
+	public static void escribirVictoria(String cadena) {
+		for (int i = 0; i < cadena.length(); i++) {
+			System.out.print(cadena.charAt(i));
+
+			System.out.flush();
+
+			try {
+				Thread.sleep(1);
+			} catch (InterruptedException e) {
+				Thread.currentThread().interrupt();
+
+				break;
+			}
+		}
+
+	}
+
+	/* Hace un salto y oculta los mensajes previos */
+	public static void limpiarConsola() {
+		try {
+			Thread.sleep(550);
+			System.out.print("\033[H\033[2J"); // <- solo funciona en la consola del dispositivo.
+		} catch (InterruptedException e) {
+			return;
+		}
+	}
+
+	// método que checa si el usuario perdió o no
+
+	public static boolean gameover(Jugador agente) {
+		if (agente.getVida() <= 0) {
+			imprimirGameover();
+
+			return true;
+		}
+
+		return false;
+	}
 
 }

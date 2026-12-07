@@ -163,12 +163,9 @@ public class Main {
 
 						// sumar o restar puntos
 
-						String puntosObtenidos = agente.getPuntuacion().anadirPuntos(correcta, mision.getNum());
+						String puntosObtenidos = agente.getPuntuacion().anadirPuntos(correcta, mision.getNum(), agente);
 
-						// actualizar los puntos
-
-						agente.setPuntuacion(agente.getPuntuacion());
-
+						//agente.setPuntos(a.getPuntuacion.getPuntaje());
 						if (correcta) {
 							limpiarConsola(); // ---------------------------------------------------------------------------
 
@@ -183,7 +180,11 @@ public class Main {
 
 						System.out.println("Puntos obtenidos: " + puntosObtenidos);
 
-						System.out.println("Puntuacion total: " + agente.getPuntuacion().getPuntaje());
+						System.out.println("Puntuacion total: " + agente.getPuntos());
+
+						System.out.println("Experiencia: " + agente.getXp());
+
+						System.out.println("Nivel: " + agente.getNivel());
 
 					}
 

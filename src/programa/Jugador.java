@@ -6,6 +6,7 @@ public class Jugador {
 	private String nombre;
 	private int vida;
 	private int xp;
+	private int nivel = 1;
 	private Puntuacion puntaje;
 	private ArrayList<String> misionesCompletadas = new ArrayList<String>();
 
@@ -47,7 +48,9 @@ public class Jugador {
 			  +"\nNombre: " + nombre
 		      + "\nPuntos: " + puntaje.getPuntaje()
 		      + "\nVidas: " + vida
-			  +"\n--------------------------");
+			  +  "\nExperiencia: " + xp
+		        + "\nNivel: " + nivel
+		        +"\n--------------------------");
 	}
 
 	// ---------- Getters y setters ----------
@@ -58,8 +61,18 @@ public class Jugador {
 	public Puntuacion getPuntuacion() {return puntaje;}
 
 	public void setNombre(String nombre) { this.nombre = nombre; }
-	public void setPuntuacion(Puntuacion puntos) {this.puntaje = puntos;  }
+	public void setPuntuacion(Puntuacion puntaje) {
+	    this.puntaje = puntaje;
+	}
 	public void setVida(int vida) { this.vida = vida; }
+	
+	public int getPuntos() { return puntaje.getPuntaje();}
+
+	public int getXp() { return xp;}
+
+	public int getNivel() {return nivel;}
+
+	public void sumarExperiencia(int cantidad) { xp += cantidad;nivel = 1 + xp / 100;}
 
 	public void perderIntento() {
 		// Se deja para no romper otras clases

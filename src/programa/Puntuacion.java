@@ -11,7 +11,7 @@ public class Puntuacion {
 	}
 
 	//Define valores según el número de la misión.
-	public String anadirPuntos(boolean correcta, int numMision) 
+	public String anadirPuntos(boolean correcta, int numMision, Jugador agente) 
 	{
 		int valor = 0;
 		
@@ -33,13 +33,14 @@ public class Puntuacion {
 		
 		if(correcta)
 		{
-		    puntaje += valor;
+			puntaje += valor;
+		    agente.sumarExperiencia(valor);
 		    return "+" + valor;
 		}
 		else
 		{
-		    puntaje -= 10;
-		    return "-10";
+			 puntaje -= 10;
+			 return "-10";
 		}
 	}
 		
@@ -49,7 +50,7 @@ public class Puntuacion {
 	}
 	
 	public void setPuntaje(int puntos) {
-		
+		this.puntaje = puntos;
 	}
 	
 }

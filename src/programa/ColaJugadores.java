@@ -134,8 +134,13 @@ public class ColaJugadores {
 	    for(int i = 0; i < jugadores.length; i++) 
 	    {
 
-	        clasificacion += "\n"+(i + 1) + ". " + jugadores[i].getNombre()+ " - "+ jugadores[i].getPuntuacion().getPuntaje() + " puntos";
-	    }
+	    	 clasificacion += "\n" + (i + 1) + ". "
+	 	            + jugadores[i].getNombre() + " - "
+	 	            + jugadores[i].getPuntos() + " puntos"
+	 	            + " | Nivel: " + jugadores[i].getNivel()
+	 	            + " | XP: " + jugadores[i].getXp();
+	 	    
+	    }	   
 
 	    clasificacion += "\n-------------------------------------------";
 	    return clasificacion;

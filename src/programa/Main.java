@@ -114,7 +114,7 @@ public class Main {
 
             // recorrer misionesss-----
 
-            for(int y = 0; y < misiones.length && !partidaPerdida; y++)
+            for(int y = 0; y < misiones.length - 1 && !partidaPerdida; y++)
             {
                 Mision mision = misiones[y];
 

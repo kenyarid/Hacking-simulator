@@ -121,19 +121,25 @@ public class Mision {
 	// Los intentos son POR MISION (3, 2 y 1).
 	// Los puntos los maneja la clase Puntuacion (30, 50 y 70 por pregunta, -10 si falla).
 
-	public static Mision[] crearMisiones()
+	public static Mision[] crearMisiones() 
 	{
 		String[] arregloLore = {"El sol ha salido... tal vez es eso, o la escarcha que comienza a caer sobre tu cabeza que te levanta. "
 				+ "Tras una noche larga, te encuentras preparado para infiltrarte en las instalaciones de JC Jensen, un edificio abandonado pero patrullado por los soldados zombies que no dudarán"
 				+ "a tomar un bocado de ti. Esperas que la luz los ahuyente, de todos modos, se rumorea que son alergicos al sol... como si los vampiros humanos no fueran suficientemente descabellados...", 
 				"Después de vagar por un par de horas dentro del edificio, encuentras lo que parece ser un computador de los años 90, está intacto, salvo por el polvo que no ha dudado en dejar su marca, claro."
 				+ "Lo abres, pero antes de que puedas infiltrarte en el sistema operativo de la mente colmena, se activa una señal 'SISTEMA DE SEGURIDAD ACTIVADO'.",
-				"...\nHas logrado entrar, pero... ¿a qué costo? \n Escuchas pasos que se acercan lentamente,... Es momento de acabar con ellos- \n¡YA! "};
+				"...\nHas logrado entrar, pero... ¿a qué costo? \n Escuchas pasos que se acercan lentamente,... Es momento de acabar con ellos- \n¡YA! ",
+				"\nParece que ha sido engañado... Necesitamos el nombre de usuario del administrador y su contraseña para realmente acabar con la amenaza."};
 		
 		DesafioMensaje desafio1 = new DesafioMensaje(1);
 		DesafioContrasena desafio2 = new DesafioContrasena(2);
 		DesafioMensaje desafio3 = new DesafioMensaje(3);
-
+		
+		//------------------------------------
+		
+		DesafioContrasena nivelSecreto = new DesafioContrasena(4);
+		DesafioMensaje nivelSecreto2 = new DesafioMensaje(4);
+		
 		// ------------- MISION 1-------------
 
 		Mision mision1 = new Mision(1, "ENTRAR A LAS INSTALACIONES DE LA EMPRESA", "Fácil", 3,
@@ -159,10 +165,44 @@ public class Mision {
 				desafio3.getOriginales(),
 				desafio3.getPistas(), 
 				arregloLore[2]);
+		
+		// ------------- MISION SECRETA -------------
+		
+		String[] arregloMensajes = mezclarArreglo( nivelSecreto2.getCifrados(), nivelSecreto.getElMensaje());
+		String[] arregloRespuestas = mezclarArreglo( nivelSecreto2.getOriginales(), nivelSecreto.getLaRespuesta());
+		String[] arregloPistas = mezclarArreglo(nivelSecreto2.getPistas(), nivelSecreto.getPistas()); // creo que en mensaje no tiene nada
+		
+		Mision mision4 = new Mision(3, "CAMBIO DE ADMIN", "Difícil", 1,
+				arregloMensajes,
+				arregloRespuestas,
+				arregloPistas, 
+				arregloLore[3]);
 
 
-		return new Mision[] {mision1, mision2, mision3};
+		return new Mision[] {mision1, mision2, mision3, mision4};
 
 	}
+	
+	//Método para llenar un arreglo con datos de dos arreglos distintos:
+	public static String[] mezclarArreglo(String[] arreglo1, String[] arreglo2) {
+		int arregloLength = arreglo2.length + arreglo1.length;
+		
+		String[] arreglo = new String[arregloLength];
+		int auxiliar = 0; 
+		/*Si i es menor que la longitud del primer arreglo,agrega valores de ese, si no, 
+		 * con auxiliar recorre el otro para obtener sus valores*/
+		for(int i = 0; i < arreglo.length; i++) {
+			if(i < arreglo1.length) {
+				arreglo[i] = arreglo1[i];
+				continue;
+			}
+			arreglo[i] = arreglo2[auxiliar];
+			auxiliar++;
+		}
+		
+		return arreglo;
+	}
+	
+	
 
 }

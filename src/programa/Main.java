@@ -167,7 +167,7 @@ public class Main {
 
 						// actualizar los puntos
 
-						agente.setPuntos(jugador.getPuntuacion.getPuntaje());
+						agente.setPuntuacion(agente.getPuntuacion());
 
 						if (correcta) {
 							limpiarConsola(); // ---------------------------------------------------------------------------
@@ -183,7 +183,7 @@ public class Main {
 
 						System.out.println("Puntos obtenidos: " + puntosObtenidos);
 
-						System.out.println("Puntuacion total: " + agente.getPuntos());
+						System.out.println("Puntuacion total: " + agente.getPuntuacion().getPuntaje());
 
 					}
 

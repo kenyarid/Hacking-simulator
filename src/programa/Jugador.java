@@ -55,10 +55,10 @@ public class Jugador {
 	public String getNombre() { return nombre; }
 	public int getVida() { return vida; }
 	public int getIntentos() { return vida; }
-	public int getPuntuacion() {return puntaje.getPuntaje();}
+	public Puntuacion getPuntuacion() {return puntaje;}
 
 	public void setNombre(String nombre) { this.nombre = nombre; }
-	public void setPuntuacion() {this.puntaje  }
+	public void setPuntuacion(Puntuacion puntos) {this.puntaje = puntos;  }
 	public void setVida(int vida) { this.vida = vida; }
 
 	public void perderIntento() {

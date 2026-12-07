@@ -103,7 +103,7 @@ public class ColaJugadores {
 
 	        for(int j = 0; j < cantidad - 1 - i; j++) {
 
-	            if(jugadores[j].getPuntos() <jugadores[j + 1].getPuntos()) 
+	            if(jugadores[j].getPuntuacion().getPuntaje() <jugadores[j + 1].getPuntuacion().getPuntaje()) 
 	            {
 
 	                Jugador temporal = jugadores[j];
@@ -135,7 +135,7 @@ public class ColaJugadores {
 	    for(int i = 0; i < jugadores.length; i++) 
 	    {
 
-	        System.out.println((i + 1) + ". " + jugadores[i].getNombre()+ " - "+ jugadores[i].getPuntos() + " puntos");
+	        System.out.println((i + 1) + ". " + jugadores[i].getNombre()+ " - "+ jugadores[i].getPuntuacion().getPuntaje() + " puntos");
 	    }
 
 	    System.out.println("-------------------------------------------");

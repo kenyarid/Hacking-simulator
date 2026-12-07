@@ -45,13 +45,34 @@ public class Main {
         				
         				if( jugadorExistente != null) {
         					agente = jugadorExistente.getUsuario();
+        					
+        					String clave;
+
+        					do {
+        					    System.out.println("Ingrese su contraseña (0 para volver al menú): ");
+        					    clave = val.validarString(in);
+
+        					    if(clave.equals("0")) {// se regresa al menu prinmcipal
+        					        break;
+        					    }
+
+        					    if(!clave.equals(agente.getContrasena())) {
+        					        System.out.println("Contraseña incorrecta. Intente nuevamente.");
+        					    }
+
+        					} while(!clave.equals(agente.getContrasena()));
+
+        					if(clave.equals("0")) { // se regresa al menu prinmcipal
+        					    continue;
+        					}
+        					
         					break;
         				}
         				else {
-        					System.out.println("Jugador no encontrado; creando nuevo usuario...");
-        					agente = new Jugador(nombre);
-        					cola.enqueue(agente);
-        					break;
+        					System.out.println("Jugador no encontrado...");
+        				//	agente = new Jugador(nombre);
+        				//	cola.enqueue(agente);
+        					continue;
         				}
         				
         			case 3:
@@ -69,7 +90,12 @@ public class Main {
         					
         				}while(true);
         				
+        				// creamos el jugador y su contraseña
         				agente = new Jugador(nuevoNombre);
+        				
+        				System.out.println("Cree su contraseña: ");
+        				agente.setContrasena(val.validarString(in));
+        				
         	            cola.enqueue(agente);
         				break; 
 

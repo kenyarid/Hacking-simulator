@@ -4,6 +4,7 @@ import java.util.ArrayList;
 public class Jugador {
 
 	private String nombre;
+	private String contrasena;
 	private int vida;
 	private int xp;
 	private int nivel = 1;
@@ -77,4 +78,7 @@ public class Jugador {
 	public void perderIntento() {
 		// Se deja para no romper otras clases
 	}
+	public String getContrasena() { return contrasena;	}
+
+	public void setContrasena(String contrasena) {this.contrasena = contrasena;}
 }

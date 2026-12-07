@@ -112,11 +112,11 @@ public class Mision {
 		this.lore = lore;
 
 	}
-
+	
 
 	//------------------- MISIONES PREDETERMINADAS----------------------------------
 
-	// Los mensajes, cifrados y pistas los genera la clase DesafioMensaje.
+	// Los mensajes, cifrados y pistas los genera las clases DesafioMensaje y DesafioContrasena.
 	// Cada vez que se llama a crearMisiones() salen mensajes distintos.
 	// Los intentos son POR MISION (3, 2 y 1).
 	// Los puntos los maneja la clase Puntuacion (30, 50 y 70 por pregunta, -10 si falla).
@@ -131,7 +131,7 @@ public class Mision {
 				"...\nHas logrado entrar, pero... ¿a qué costo? \n Escuchas pasos que se acercan lentamente,... Es momento de acabar con ellos- \n¡YA! "};
 		
 		DesafioMensaje desafio1 = new DesafioMensaje(1);
-		DesafioMensaje desafio2 = new DesafioMensaje(2);
+		DesafioContrasena desafio2 = new DesafioContrasena(2);
 		DesafioMensaje desafio3 = new DesafioMensaje(3);
 
 		// ------------- MISION 1-------------
@@ -145,10 +145,10 @@ public class Mision {
 
 		// ------------- MISION 2-------------
 
-		Mision mision2 = new Mision(2, "DESACTIVAR SISTEMA DE SEGURIDAD", "Medio", 2,
-				desafio2.getCifrados(),
-				desafio2.getOriginales(),
-				desafio2.getPistas(),
+		Mision mision2 = new Mision(2, "OBTENER CONTRASEÑAS PARA DESACTIVAR SISTEMA DE SEGURIDAD", "Medio", 2,
+				desafio2.getElMensaje(),
+				desafio2.getLaRespuesta(),
+				desafio2.getPistas(), 
 				arregloLore[1]);
 
 

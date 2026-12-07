@@ -10,7 +10,7 @@ public class DesafioMensaje {
 	private String[] cifrados;   // lo que ve el jugador
 	private String[] pistas;
 
-	// Nivel 1 = 3 preguntas, nivel 2 = 2 preguntas, nivel 3 = 1 pregunta
+	// Nivel 1 = 3 preguntas, nivel 3 = 1 pregunta
 	public DesafioMensaje(int nivel) {
 		this.nivel = nivel;
 		String[] mensajes;
@@ -18,20 +18,15 @@ public class DesafioMensaje {
 		if (nivel == 1) {
 			desplazamiento = 1;
 			originales = new String[3];
-			mensajes = new String[] { "ESCANEO DE RED COMPLETADO", "DRON DETECTADO EN LA RED",
-					"PUERTO ABIERTO ENCONTRADO", "DIRECCION IP LOCALIZADA", "FIREWALL DESACTIVADO",
+			mensajes = new String[] { "COMPUERTA LOCALIZADA", "DRON ESQUIVADO",
+					"ANALISIS DE PERIMETRO", "PROTECCION CONTRA EL ACIDO ADQUIRIDA", "FIREWALL DESACTIVADO",
 					"SERVIDOR DE DRONES ENCONTRADO" };
-		} else if (nivel == 2) {
-			desplazamiento = 2;
-			originales = new String[2];
-			mensajes = new String[] { "CONTRASENA DEL ADMIN ROBADA", "ACCESO REMOTO ESTABLECIDO",
-					"CREDENCIALES COPIADAS", "CLAVE DE CIFRADO OBTENIDA", "USUARIO ADMIN VULNERADO",
-					"SSH ABIERTO EN PUERTO 22" };
+		
 		} else if(nivel == 3){
 			desplazamiento = 2;
 			originales = new String[1];
-			mensajes = new String[] { "VIRUS ELIMINADO DEL NUCLEO DEL DRON",
-					"BACKDOOR CERRADA Y SISTEMA RESTAURADO", "MALWARE AISLADO EN CUARENTENA" };
+			mensajes = new String[] { "ACTIVANDO EL PATCH",
+					"VERIFICACION DE DOS PASOS ACTIVADA", "MALWARE AISLADO EN CUARENTENA" };
 		}
 		else {//Nivel secreto
 				//Hay que cambiar que actualmente se reinician los puntos en un archivo.
@@ -41,14 +36,14 @@ public class DesafioMensaje {
 			
 		}
 
-		// Elegimos un punto de inicio al azar y tomamos los mensajes seguidos.
-		// Asi nunca se repite ninguno y cada partida cambia.
+		// Elejimos un punto de inicio al azar y tomamos los mensajes seguidos.
+		// Así nunca se repite ninguno y cada partida cambia.
 		int inicio = (int) (Math.random() * mensajes.length);
 		for (int i = 0; i < originales.length; i++) {
 			originales[i] = mensajes[(inicio + i) % mensajes.length];
 		}
 
-		// Escondemos cada mensaje segun el nivel
+		// Escondemos cada mensaje según el nivel
 		cifrados = new String[originales.length];
 		pistas = new String[originales.length];
 
@@ -58,7 +53,7 @@ public class DesafioMensaje {
 			if (nivel == 1) {
 				if (i < 2) {
 					cifrados[i] = invertir(m);
-					pistas[i] = "El mensaje esta al reves. Leelo de atras hacia adelante.";
+					pistas[i] = "El mensaje esta al revés. Leelo de atrás hacia adelante.";
 				} else {
 					cifrados[i] = cifrarCesar(m);
 					pistas[i] = pistaCesar();

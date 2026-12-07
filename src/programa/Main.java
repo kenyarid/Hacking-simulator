@@ -57,7 +57,6 @@ public class Main {
         			case 3:
         				System.out.println("-----------------------------------------------");
         				String nuevoNombre;
-        				NodoCola nuevo;
         				System.out.println("Ingrese su nombre, agente: ");
         				do {
         					nuevoNombre = val.validarString(in);
@@ -98,9 +97,7 @@ public class Main {
 
             Mision[] misiones = Mision.crearMisiones();
 
-            Puntuacion puntuacion = new Puntuacion();
-
-            agente.setPuntos(0);// <- modificar para que permita obtener más pon
+            Puntuacion puntuacion = new Puntuacion(); // <- modificar para que permita obtener más pon
             agente.setVida(3);//ppara que se reinicie con sus 3 vidas tmb
             escribir("Bienvenido, agente " + agente.getNombre() + ".");
 
@@ -144,6 +141,7 @@ public class Main {
 
 					System.out.println("\nMensaje " + (u + 1) + ": " + mision.getPreguntas()[u]);
 
+					
 					System.out.println("Pista: " + mision.getPistas()[u]);
 
 					// para saber si la respuesta que de esta correcta mientras que el jugador aún

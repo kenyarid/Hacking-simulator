@@ -18,23 +18,17 @@ public class DesafioMensaje {
 		if (nivel == 1) {
 			desplazamiento = 1;
 			originales = new String[3]; // cantidad de preguntas
-			mensajes = new String[] { "ESCANEO DE RED COMPLETADO", "DRON DETECTADO EN LA RED",
-					"PUERTO ABIERTO ENCONTRADO", "DIRECCION IP LOCALIZADA", "FIREWALL DESACTIVADO",
-					"SERVIDOR DE DRONES ENCONTRADO" };
-		} else if (nivel == 2) {
-			desplazamiento = 2;
-			originales = new String[2];
-			mensajes = new String[] { "CONTRASENA DEL ADMIN ROBADA", "ACCESO REMOTO ESTABLECIDO",
-					"CREDENCIALES COPIADAS", "CLAVE DE CIFRADO OBTENIDA", "USUARIO ADMIN VULNERADO",
-					"SSH ABIERTO EN PUERTO 22" };
-		} else if(nivel == 3){
+			mensajes = new String[] { "ESCANEO DE PERIMETRO", "DRON DETECTADO",
+					"ENTRADA ENCONTRADA", "FIREWALL DESACTIVADO",
+					"DRON ESQUIVADO" };
+		} 
+		 else if(nivel == 3){
 			desplazamiento = 2;
 			originales = new String[1];
-			mensajes = new String[] { "VIRUS ELIMINADO DEL NUCLEO DEL DRON",
-					"BACKDOOR CERRADA Y SISTEMA RESTAURADO", "MALWARE AISLADO EN CUARENTENA" };
+			mensajes = new String[] { "SOLVER ELIMINADO DEL NUCLEO DEL DRON",
+					"BACKDOOR CERRADA Y SISTEMA RESTAURADO", "EQUILIBRIO DEL UNIVERSO RESTAURADO" };
 		}
 		else {//Nivel secreto
-				//Hay que cambiar que actualmente se reinician los puntos en un archivo.
 			desplazamiento = 2;
 			originales = new String[1];
 			mensajes = new String[] { "USUARIO DARKXWOLF17"}; //Solo le puse un mensaje por el lore, xd

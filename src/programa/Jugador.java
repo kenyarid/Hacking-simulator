@@ -83,4 +83,14 @@ public class Jugador {
 	public String getContrasena() { return contrasena;	}
 
 	public void setContrasena(String contrasena) {this.contrasena = contrasena;}
+
+	public ArrayList<String> getMisionesCompletadas() {
+		return misionesCompletadas;
+	}
+
+	public void setMisionesCompletadas(ArrayList<String> misionesCompletadas) {
+		this.misionesCompletadas = misionesCompletadas;
+	}
+	
+	
 }

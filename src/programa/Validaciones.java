@@ -40,12 +40,25 @@ public class Validaciones {
 		do {
 			cadena = in.nextLine().trim();
 			if(cadena.length() == 0) {
-				System.out.println("No puede ingresar un nombre vacío");
+				System.out.println("No puede ingresar una cadena vacía");
 				continue;
 			}
 			break;
 		}while(true);
 		return cadena;
 	}
+	
+	public String validarContrasena(Scanner in) {
+		String cadena;
+		do {
+			cadena = in.nextLine().trim();
+			if(cadena.length() != 10) {
+				System.out.println("Su contraseña debe ser de 10 digitos.");
+				continue;
+			}
+			break;
+		}while(true);
+		return cadena;
+	};
 
 }

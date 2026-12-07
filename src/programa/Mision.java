@@ -123,13 +123,13 @@ public class Mision {
 
 	public static Mision[] crearMisiones() 
 	{
-		String[] arregloLore = {"El sol ha salido... tal vez es eso, o la escarcha que comienza a caer sobre tu cabeza que te levanta. "
-				+ "Tras una noche larga, te encuentras preparado para infiltrarte en las instalaciones de JC Jensen, un edificio abandonado pero patrullado por los soldados zombies que no dudarán"
-				+ "a tomar un bocado de ti. Esperas que la luz los ahuyente, de todos modos, se rumorea que son alergicos al sol... como si los vampiros humanos no fueran suficientemente descabellados...", 
-				"Después de vagar por un par de horas dentro del edificio, encuentras lo que parece ser un computador de los años 90, está intacto, salvo por el polvo que no ha dudado en dejar su marca, claro."
-				+ "Lo abres, pero antes de que puedas infiltrarte en el sistema operativo de la mente colmena, se activa una señal 'SISTEMA DE SEGURIDAD ACTIVADO'.",
-				"...\nHas logrado entrar, pero... ¿a qué costo? \n Escuchas pasos que se acercan lentamente,... Es momento de acabar con ellos- \n¡YA! ",
-				"\nParece que ha sido engañado... Necesitamos el nombre de usuario del administrador y su contraseña para realmente acabar con la amenaza."};
+		String[] arregloLore = {"El sol ha salido... tal vez es eso, o la escarcha que comienza a caer sobre su cabeza que le levanta. "
+				+ "Tras una noche larga, se encuentra preparado para infiltrarse en las instalaciones de JC Jensen, un edificio abandonado pero patrullado por los soldados robot que no dudarán"
+				+ "en tomar un bocado de usted. Espera que la luz los ahuyente, de todos modos, se rumorea que son alergicos al sol... como si los vampiros humanos no fueran suficientemente descabellados...", 
+				"Después de vagar por un par de horas dentro del edificio, encuentra lo que parece ser un computador de los años 90, está intacto, salvo por el polvo que no ha dudado en dejar su marca, claro. "
+				+ "Lo abre, pero antes de que pueda infiltrarse en el sistema operativo de la mente colmena, se activa una señal 'SISTEMA DE SEGURIDAD ACTIVADO'.",
+				"...\nHa logrado entrar, pero... ¿a qué costo? \n Escucha pasos que se acercan lentamente,... Es momento de acabar con ellos- \n¡YA! ",
+				"\nParece que hemos sido engañados... Necesitamos el nombre de usuario del administrador y su contraseña para realmente acabar con la amenaza."};
 		
 		DesafioMensaje desafio1 = new DesafioMensaje(1);
 		DesafioContrasena desafio2 = new DesafioContrasena(2);

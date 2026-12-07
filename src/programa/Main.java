@@ -50,7 +50,7 @@ public class Main {
 
         					do {
         					    System.out.println("Ingrese su contraseña (0 para volver al menú): ");
-        					    clave = val.validarString(in);
+        					    clave = val.validarContrasena(in);
 
         					    if(clave.equals("0")) {// se regresa al menu prinmcipal
         					        break;
@@ -80,7 +80,7 @@ public class Main {
         				String nuevoNombre;
         				System.out.println("Ingrese su nombre, agente: ");
         				do {
-        					nuevoNombre = val.validarString(in);
+        					nuevoNombre = val.validarContrasena(in);
         					
         					if(cola.buscar(nuevoNombre) != null) {
         						System.out.println("Ese nombre de usuario ya está en uso; intente nuevamente... ");
@@ -146,7 +146,7 @@ public class Main {
             {
             	 	Mision mision = misiones[y];
             	 	
-            		if(agente.getPuntuacion().getPuntaje() >= 230 ) { //add xp condition
+            		if(agente.getPuntuacion().getPuntaje() >= 230 && agente.getXp() >= 100 && agente.getMisionesCompletadas().size() >= 3) { //add xp condition
             			mision = misiones[3];
                 }
                

@@ -34,7 +34,7 @@ public class Puntuacion {
 		if(correcta)
 		{
 			puntaje += valor;
-		    agente.sumarExperiencia(valor);
+		    agente.sumarExperiencia(valor - 20);
 		    return "+" + valor;
 		}
 		else

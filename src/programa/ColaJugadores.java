@@ -118,27 +118,27 @@ public class ColaJugadores {
 		
 	}
 	
-	public void mostrarClasificacion() {
+	public String mostrarClasificacion() {
 
 	    if(isEmpty())
 	    {
 
-	        System.out.println("No hay jugadores registrados.");
+	        return "No hay jugadores registrados.";
 
-	        return;
 	    }
 
 	    Jugador[] jugadores = ordenarJugadores();
 
-	    System.out.println("--- CLASIFICACION DE JUGADORES ---");
+	    String clasificacion = "--- CLASIFICACION DE JUGADORES ---";
 
 	    for(int i = 0; i < jugadores.length; i++) 
 	    {
 
-	        System.out.println((i + 1) + ". " + jugadores[i].getNombre()+ " - "+ jugadores[i].getPuntuacion().getPuntaje() + " puntos");
+	        clasificacion += "\n"+(i + 1) + ". " + jugadores[i].getNombre()+ " - "+ jugadores[i].getPuntuacion().getPuntaje() + " puntos";
 	    }
 
-	    System.out.println("-------------------------------------------");
+	    clasificacion += "\n-------------------------------------------";
+	    return clasificacion;
 	}
 
 }

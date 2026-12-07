@@ -34,7 +34,7 @@ public class Main {
         					System.out.println("Aún no hay jugadores registrados...");
         					continue;
         				}
-        				cola.mostrarClasificacion();
+        				System.out.println(cola.mostrarClasificacion());
         				continue;
         			case 2:
         				System.out.println("-----------------------------------------------");

@@ -3,16 +3,17 @@ import java.util.ArrayList;
 
 public class Jugador {
 
-
 	private String nombre;
-	private int puntos;
 	private int vida;
+	private int xp;
+	private Puntuacion puntaje;
 	private ArrayList<String> misionesCompletadas = new ArrayList<String>();
 
 	public Jugador(String nombre) {
 		this.nombre = nombre;
-		this.puntos = 0;
+		this.puntaje = new Puntuacion();
 		this.vida = 3;
+		this.xp = 0;
 	}
 
 	public Jugador() {
@@ -40,23 +41,24 @@ public class Jugador {
 
 	// ---------- Mostrar ----------
 
-	public void mostrarPerfil() {
-		System.out.println("--------- PERFIL ---------");
-		System.out.println("Nombre: " + nombre);
-		System.out.println("Puntos: " + puntos);
-		System.out.println("Vidas: " + vida);
-		System.out.println("--------------------------");
+	@Override
+	public String toString() {
+		return("--------- PERFIL ---------"
+			  +"\nNombre: " + nombre
+		      + "\nPuntos: " + puntaje.getPuntaje()
+		      + "\nVidas: " + vida
+			  +"\n--------------------------");
 	}
 
 	// ---------- Getters y setters ----------
 
 	public String getNombre() { return nombre; }
-	public int getPuntos() { return puntos; }
 	public int getVida() { return vida; }
 	public int getIntentos() { return vida; }
+	public int getPuntuacion() {return puntaje.getPuntaje();}
 
 	public void setNombre(String nombre) { this.nombre = nombre; }
-	public void setPuntos(int puntos) { this.puntos = puntos; }
+	public void setPuntuacion() {this.puntaje  }
 	public void setVida(int vida) { this.vida = vida; }
 
 	public void perderIntento() {

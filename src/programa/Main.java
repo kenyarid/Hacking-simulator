@@ -97,7 +97,6 @@ public class Main {
 
             Mision[] misiones = Mision.crearMisiones();
 
-            Puntuacion puntuacion = new Puntuacion(); // <- modificar para que permita obtener más pon
             agente.setVida(3);//ppara que se reinicie con sus 3 vidas tmb
             escribir("Bienvenido, agente " + agente.getNombre() + ".");
 
@@ -164,11 +163,11 @@ public class Main {
 
 						// sumar o restar puntos
 
-						String puntosObtenidos = puntuacion.anadirPuntos(correcta, mision.getNum());
+						String puntosObtenidos = agente.getPuntuacion().anadirPuntos(correcta, mision.getNum());
 
 						// actualizar los puntos
 
-						agente.setPuntos(puntuacion.getPuntaje());
+						agente.setPuntos(jugador.getPuntuacion.getPuntaje());
 
 						if (correcta) {
 							limpiarConsola(); // ---------------------------------------------------------------------------
@@ -221,7 +220,7 @@ public class Main {
 				escribir("Operación Código Amarillo completada. " + "\nBien hecho, agente, " + agente.getNombre());
 			}
 
-			agente.mostrarPerfil();
+			agente.toString();
 
 			agente.mostrarMisionesCompletadas();
 

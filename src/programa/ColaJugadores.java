@@ -52,29 +52,6 @@ public class ColaJugadores {
 		ultimo = jugador; //asigna nuevo rear
 	}
 	
-	//Vaciar:
-	public String clear() {
-		if(isEmpty()) {
-			return "La cola ya está vacía.";
-		}
-		
-		frente = null;
-		ultimo = null;
-		return "Cola eliminada.";
-	}
-	
-	//Ver elemento del frente
-	public Jugador frente() {
-		if(isEmpty()) {
-			return null;
-		}
-		System.out.println("Mostrando Frente: ");
-		Jugador elJugador = frente.getUsuario();
-		return	elJugador;
-		
-	}
-	
-	
 	//Buscar elemento: 
 	public NodoCola buscar(String nombre) {
 		if(isEmpty()) {
@@ -89,19 +66,6 @@ public class ColaJugadores {
 			auxFront = auxFront.getApuntador();
 		};
 		return null;
-	}
-	
-	//Eliminar elemento del frente después de mostrarlo:
-	public void dequeue() {
-		Jugador elemento = frente();
-		if(elemento == null) {
-			return;
-		}
-		elemento.toString();
-		frente = frente.getApuntador();
-		if(frente == null) {
-			ultimo = null;
-		}
 	}
 	
 	// ---- clasificar jugadores--------

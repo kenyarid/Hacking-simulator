@@ -45,4 +45,8 @@ public class Puntuacion {
 	    return puntaje;
 	}
 	
+	public void setPuntaje(int puntos) {
+		
+	}
+	
 }

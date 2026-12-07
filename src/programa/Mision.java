@@ -172,7 +172,7 @@ public class Mision {
 		String[] arregloRespuestas = mezclarArreglo( nivelSecreto2.getOriginales(), nivelSecreto.getLaRespuesta());
 		String[] arregloPistas = mezclarArreglo(nivelSecreto2.getPistas(), nivelSecreto.getPistas()); // creo que en mensaje no tiene nada
 		
-		Mision mision4 = new Mision(3, "CAMBIO DE ADMIN", "Difícil", 1,
+		Mision mision4 = new Mision(4, "CAMBIO DE ADMIN", "Muy Difícil", 1,
 				arregloMensajes,
 				arregloRespuestas,
 				arregloPistas, 

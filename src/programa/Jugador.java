@@ -30,15 +30,17 @@ public class Jugador {
 		}
 	}
 
-	public void mostrarMisionesCompletadas() {
-		System.out.println("---- MISIONES COMPLETADAS ----");
+	public String mostrarMisionesCompletadas() {
+		String misionesMostradas;
+		misionesMostradas = "---- MISIONES COMPLETADAS ----";
 		if (misionesCompletadas.isEmpty()) {
-			System.out.println("Aun no has completado ninguna mision.");
+			misionesMostradas = "Aun no has completado ninguna mision.";
 		}
 		for (int i = 0; i < misionesCompletadas.size(); i++) {
-			System.out.println((i + 1) + ". " + misionesCompletadas.get(i));
+			misionesMostradas +="\n"+ (i + 1) + ". " + misionesCompletadas.get(i);
 		}
-		System.out.println("------------------------------");
+		misionesMostradas += "\n------------------------------";
+		return misionesMostradas;
 	}
 
 	// ---------- Mostrar ----------

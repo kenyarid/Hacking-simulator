@@ -110,7 +110,7 @@ public class Main {
         				NodoCola nodoConsulta = cola.buscar(nombreConsulta);
 
         				if(nodoConsulta != null) {
-        					nodoConsulta.getUsuario().mostrarMisionesCompletadas();
+        					System.out.println(nodoConsulta.getUsuario().mostrarMisionesCompletadas());
         				} else {
         					System.out.println("Jugador no encontrado.");
         				}
@@ -139,12 +139,19 @@ public class Main {
             boolean partidaPerdida = false;
 
             // recorrer misionesss-----
+            
+            
 
             for(int y = 0; y < misiones.length - 1 && !partidaPerdida; y++)
             {
-                Mision mision = misiones[y];
+            	 	Mision mision = misiones[y];
+            	 	
+            		if(agente.getPuntuacion().getPuntaje() >= 230 ) { //add xp condition
+            			mision = misiones[3];
+                }
+               
 
-                escribir(misiones[y].getLore());
+                escribir(mision.getLore());
                 
                 System.out.println("\n[ MISION " + mision.getNum()
                         + " : " + mision.getNombreMision() + " ]");
@@ -236,6 +243,10 @@ public class Main {
 
 					// Se guarda la mision en el historial del jugador
 					agente.registrarMision(mision.getNombreMision());
+				}
+				
+				if(mision == misiones[3]) {
+					break; //si el jugador ya completó las otras misiones, se acaba el ciclo. 
 				}
 			}
 

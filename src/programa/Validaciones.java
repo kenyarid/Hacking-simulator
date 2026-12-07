@@ -12,7 +12,7 @@ public class Validaciones {
 		int opcionFinal;
 		do {
 			opcion = in.nextLine();
-			opcionFinal = validarInt(opcion);//check
+			opcionFinal = validarInt(opcion);
 			if(opcionFinal == -1) {
 				System.out.println("Favor de ingresar un número entero.");
 				continue;

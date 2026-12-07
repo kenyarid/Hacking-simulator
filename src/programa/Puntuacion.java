@@ -26,6 +26,9 @@ public class Puntuacion {
 			case 3: // para la mision tres 70pts
 				valor = 70;
 				break;
+			case 4: 
+				valor = 100;
+				break;
 		}
 		
 		if(correcta)
